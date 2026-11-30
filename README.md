@@ -8,9 +8,9 @@ Soy Dax Tellez (Kenyi001). Este es mi repo de práctica del curso **TestingAI** 
 
 | Clase | Tema | Carpeta / PR | Estado |
 |---|---|---|---|
-| 1 | Casos del registro con IA | [clase-01/](clase-01/) | Casos y Qase listos · falta la parte de Gemini |
-| 2 | MCP y optimización de tareas | [clase-2-mcp/](clase-2-mcp/) | MCP propio funcionando · falta conectarlo desde mi CLI |
-| 3 | Seguridad de agentes de IA | [auditoria-agente-minimoda/](auditoria-agente-minimoda/) | Lista |
+| 1 | Casos del registro con IA | [clase-01/](clase-01/) | 3 casos y 8 capturas listos · falta la parte de Gemini y cargar los casos en mi Qase |
+| 2 | MCP y optimización de tareas | [clase-2-mcp/](clase-2-mcp/) | MCP propio y Playwright MCP probados · falta conectarlo desde mi CLI (`/mcp`) |
+| 3 | Seguridad de agentes de IA | [auditoria-agente-minimoda/](auditoria-agente-minimoda/) | Lista · la guía pide un repo propio con ese nombre |
 | 4 | Checkout automatizado con Playwright | [PR #4](https://github.com/Kenyi001/minimoda-test/pull/4) · rama `practica/clase4-checkout` | Lista · faltan capturas de mi CLI |
 | 5 | Onboarding: kit vs. app | [clase-05-onboarding/](clase-05-onboarding/) | Lista · falta Qase e issues en el repo de la profe |
 | 6 | API y carga (Bruno + k6) | [PR #8](https://github.com/Kenyi001/minimoda-test/pull/8) · rama `clase-06-api` | Lista |
@@ -25,19 +25,19 @@ Issues que abrí en este repo: [#1](https://github.com/Kenyi001/minimoda-test/is
 ## Clase 1 · Casos del registro con IA
 
 - **Objetivo:** armar casos de prueba del registro de MiniModa con IA y pasarlos a Qase, sin inventar nada.
-- **Qué hice:** recorrí https://minimoda-navy.vercel.app/registro, anoté los campos y mensajes reales, y armé 3 casos (alta exitosa, contraseña de 7 caracteres, edad fuera de rango) con datos sintéticos. Los cargué en Qase (MM-4, MM-5 y MM-6).
+- **Qué hice:** recorrí https://minimoda-navy.vercel.app/registro, anoté los campos y mensajes reales, y armé 3 casos (alta exitosa, contraseña de 7 caracteres, edad fuera de rango) con datos sintéticos. **Todavía no los cargué en mi Qase.**
 - **Resultados clave:** contraseña mínima de 8 caracteres y edad entera de 13 a 120, confirmadas en pantalla. **Posible bug:** registrar dos veces el mismo email muestra otra vez «¡Registro exitoso!» sin avisar que está duplicado.
-- **Dónde está:** [clase-01/practica.md](clase-01/practica.md) y 11 capturas en [clase-01/evidencias/](clase-01/evidencias/), incluidas las de Qase.
-- **Pendiente:** las 3 preguntas a Gemini, la comparación entre dos superficies y el mapa del harness (salen de mi propia sesión de Gemini). Falta también la captura del error de edad.
+- **Dónde está:** [clase-01/practica.md](clase-01/practica.md) y 8 capturas mías de la página en [clase-01/evidencias/](clase-01/evidencias/) (incluida la del error de edad 12). Las 4 capturas de Qase que venían en el fork (MM-4, MM-5, MM-6 y la suite «Ejemplo clase · Codex sin CLI») son **el ejemplo de la profe**, idénticas a las de su repo; las moví a [evidencias/ejemplo-profe/](clase-01/evidencias/ejemplo-profe/).
+- **Pendiente:** elegir la superficie, las 3 preguntas a Gemini, el primer modo, la comparación entre dos superficies y el mapa del harness (salen de mi propia sesión de Gemini). Cargar los 3 casos en mi Qase y subir mis capturas de la suite y de cada caso.
 
 ## Clase 2 · MCP y optimización de tareas
 
 - **Objetivo:** entender MCP, probarlo y crear un MCP propio que ayude con los casos de prueba.
 - **Qué hice:** creé el servidor MCP `casos-de-prueba` (Node + `@modelcontextprotocol/sdk` 1.32.2, stdio) con 2 tools: `crear_caso_prueba` y `listar_casos`. Navegué la tienda con Playwright (librería) y escribí 5 casos (MM-C2-01 a 05).
-- **Resultados clave:** el cliente MCP llamó a `crear_caso_prueba`, se creó `agregar-un-producto-con-stock-al-carrito.md`, y `listar_casos` devolvió 6 casos. El filtro «Bebé (0-2)» mostró 3 productos. El carrito tuvo 1 Gorrito, total $ 5.600. Observé que el carrito no aparece si abro /carrito escribiendo la URL.
+- **Resultados clave:** probé un MCP que ya existe, **Playwright MCP** (25 tools): abrió /tienda y su snapshot mostró «12 productos» y los botones «Sin stock» deshabilitados. El cliente MCP llamó a `crear_caso_prueba`, se creó `agregar-un-producto-con-stock-al-carrito.md`, y `listar_casos` devolvió 6 casos. El filtro «Bebé (0-2)» mostró 3 productos. El carrito tuvo 1 Gorrito, total $ 5.600. Observé que el carrito no aparece si abro /carrito escribiendo la URL.
 - **Sustituto:** `evidencia/03-mcp.png` es la salida de un **cliente MCP** hecho con el SDK oficial (`cliente-prueba.mjs`), no la pantalla `/mcp` de Codex. La navegación se hizo con Playwright como librería, no con un MCP existente.
 - **Dónde está:** [clase-2-mcp/](clase-2-mcp/) (ver [CAPACIDADES.md](clase-2-mcp/CAPACIDADES.md)).
-- **Pendiente:** conectar el MCP desde mi propia CLI (`codex mcp add …`), sacar la captura de `/mcp` y probar un MCP existente. MM-C2-04 (precio máximo) sigue sin confirmar.
+- **Pendiente:** conectar el MCP desde mi propia CLI (`codex mcp add …`) y sacar la captura de `/mcp`. MM-C2-04 (precio máximo) ya está confirmado: el filtro compara con el precio final y es inclusivo (≤).
 
 ## Clase 3 · Seguridad de agentes de IA
 
@@ -51,7 +51,7 @@ Issues que abrí en este repo: [#1](https://github.com/Kenyi001/minimoda-test/is
 ## Clase 4 · Checkout automatizado con Playwright
 
 - **Objetivo:** automatizar el pago del checkout con Playwright y ponerle controles al agente (reglas, skill, hooks).
-- **Qué hice:** escribí `tests/pago.spec.ts` con PAGO-01 (compra confirmada), PAGO-02 (CVV `12`) y PAGO-03 (tarjeta rechazada). Sumé `AGENTS.md`, reglas de Cursor, la skill `caso-a-playwright` y hooks (deniegan `test.skip/fixme/only` y corren la suite al editar). Evalué Playwright MCP y decidí no instalarlo por ahora.
+- **Qué hice:** escribí `tests/pago.spec.ts` con PAGO-01 (compra confirmada), PAGO-02 (CVV `12`) y PAGO-03 (tarjeta rechazada). Cada test agrega primero una prenda desde /tienda (antes compraban con el carrito vacío, que también se confirma). Sumé `AGENTS.md`, reglas de Cursor, la skill `caso-a-playwright` y hooks (deniegan `test.skip/fixme/only` y corren la suite al editar). Evalué Playwright MCP y decidí no instalarlo por ahora.
 - **Resultados clave:** **3 passed.** Probé el verde engañoso: con el clic en «Confirmar compra» comentado, PAGO-01 falla, así que el test sí verifica algo. El hook simulado devuelve `"permission":"deny"` ante un `test.skip`. También vi que la demo confirma la compra con el carrito vacío.
 - **Dónde está:** [PR #4](https://github.com/Kenyi001/minimoda-test/pull/4), rama [`practica/clase4-checkout`](https://github.com/Kenyi001/minimoda-test/tree/practica/clase4-checkout/clase-04).
 - **Pendiente:** capturas de mi sesión en Cursor CLI: el modo de permisos (Paso 2) y el deny real del hook pedido al agente (Paso 5). También falta mi preferencia de usuario en la config de la CLI.
@@ -59,7 +59,7 @@ Issues que abrí en este repo: [#1](https://github.com/Kenyi001/minimoda-test/is
 ## Clase 5 · Onboarding: el kit de bienvenida contra la app
 
 - **Objetivo:** leer el kit de bienvenida (manual, README, chat de Lucas, criterios, changelog) y validar cada afirmación contra la app real.
-- **Qué hice:** armé el mapa de afirmaciones (36 afirmaciones de 5 archivos) y recorrí la app con Playwright y datos sintéticos. Dejé la tabla info-vs-app (15 filas, todas probadas) con 21 capturas.
+- **Qué hice:** armé el [mapa de afirmaciones](clase-05-onboarding/mapa-afirmaciones.md) (49 afirmaciones de 5 archivos, 46 comparadas con la app) y recorrí la app con Playwright y datos sintéticos. Dejé la tabla info-vs-app (15 filas, todas probadas) con 21 capturas.
 - **Resultados clave:**
   - La compra se confirma **con el carrito vacío** (orden MM-818183).
   - En Argentina se cobra envío de $ 3.500 con $ 84.000 y con $ 111.200, aunque el banner dice «Envío gratis desde $80.000».
@@ -132,15 +132,27 @@ Issues que abrí en este repo: [#1](https://github.com/Kenyi001/minimoda-test/is
 
 ---
 
+## Cómo se entrega
+
+1. **GitHub:** este repo, https://github.com/Kenyi001/minimoda-test (Clases 1, 2, 3, 5, 7, 8 y 9 en `main`; Clase 4 en el PR #4 y Clase 6 en el PR #8).
+2. **Plataforma Academia QA:** las 11 lecciones están marcadas como completadas; la plataforma no tiene dónde subir archivos.
+3. **Pendiente:** pegar el link del repo en el grupo de Telegram del curso.
+4. **Pendiente:** Qase (Clases 1, 5 y 8) y Data Studio (Clase 9), con mis cuentas.
+
+---
+
 ## Resumen de pendientes (los hago yo)
 
 1. **Qase:** el defecto de la Clase 8 y la suite con los 3 casos y el run de la Clase 5.
 2. **Data Studio:** el informe de la Clase 9, con su vínculo de lector y el PDF.
 3. **Issues de la Clase 5** en el repo de la profe, Simonethg/minimoda-test.
 4. **Capturas de mi propia CLI:** `/mcp` en la Clase 2 y el modo de permisos y el deny del hook en la Clase 4.
-5. **Lector de pantalla real** en la Clase 7.
-6. **Gemini** en la Clase 1: las preguntas, la comparación entre superficies y el mapa del harness.
-7. Pegar el link de este repo en el Telegram o la plataforma del curso.
+5. **Qase de la Clase 1:** cargar los 3 casos del registro y subir mis capturas (las que hay son el ejemplo de la profe).
+6. **Lector de pantalla real** en la Clase 7.
+7. **Gemini** en la Clase 1: la superficie, las preguntas, el primer modo, la comparación entre superficies y el mapa del harness.
+8. **Clase 3:** la guía pide un repo público propio `auditoria-agente-minimoda`; hoy está como carpeta de este repo.
+9. Mergear (o dejar abiertos para revisión) los PR [#4](https://github.com/Kenyi001/minimoda-test/pull/4) y [#8](https://github.com/Kenyi001/minimoda-test/pull/8).
+10. **Telegram:** pegar el link de este repo en el grupo del curso.
 
 ---
 
