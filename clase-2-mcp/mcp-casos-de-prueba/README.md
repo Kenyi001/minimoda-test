@@ -14,3 +14,7 @@ npm run probar -- --sobrescribir
 ```
 
 Conectarlo a Codex: `codex mcp add casos-de-prueba -- node /ruta/a/server.mjs` (en Claude Code: `claude mcp add casos-de-prueba -- node /ruta/a/server.mjs`).
+
+Otros clientes de prueba:
+- `node cliente-playwright-mcp.mjs`: se conecta a Playwright MCP, lista sus 25 tools y lee /tienda.
+- `node verificar-casos-con-playwright-mcp.mjs`: verifica MM-C2-01, 02 y 03 solo con tools de Playwright MCP.

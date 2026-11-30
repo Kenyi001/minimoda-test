@@ -1,0 +1,31 @@
+Conectado a Playwright v1.66.0-alpha-2026-11-18 (stdio) · 2026-11-30T19:05:42.882Z
+
+> browser_navigate {"url":"https://minimoda-navy.vercel.app/tienda"}
+
+> browser_snapshot 
+  - paragraph [ref=e70]: 12 productos
+
+## MM-C2-02 · Enterito de Algodón Nubes sin stock
+  - link "Enterito de Algodón Nubes" [ref=e96] [cursor=pointer]:
+  - generic [ref=e102]: Sin stock
+  - button "Sin stock" [disabled] [ref=e103]
+
+## MM-C2-03 · Remera Dino Aventurero (precio y cuotas)
+  - link "Remera Dino Aventurero" [ref=e127] [cursor=pointer]:
+  - paragraph [ref=e131]: $ 12.300 20% menos
+  - generic [ref=e132]: $ 9.800
+  - paragraph [ref=e133]: 3 cuotas sin interés de $ 3.267
+
+## MM-C2-01 · filtro Edad = Bebé (0-2)
+  - combobox "Edad" [ref=e46]:
+
+> browser_select_option {"element":"Edad","target":"e46","values":["Bebé (0-2)"]}
+
+> browser_wait_for {"text":"3 productos"}
+
+> browser_snapshot 
+  - paragraph [ref=e70]: 3 productos
+  Productos que quedan:
+  - Body Manga Larga Estrellitas
+  - Enterito de Algodón Nubes
+  - Gorrito de Lana Osito
