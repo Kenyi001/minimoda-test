@@ -75,4 +75,8 @@ No hice una sesión con un lector real (NVDA, Narrador o VoiceOver): en la compu
 
 ## Issues abiertos
 
-Ver la sección de issues del repo (2 de accesibilidad y 1 visual). Los enlaces están al final del commit y en el resumen de la entrega.
+| Issue | Tipo | Hallazgo |
+|---|---|---|
+| [#1](https://github.com/Kenyi001/minimoda-test/issues/1) El foco no se ve y el banner de cookies lo tapa | accesibilidad | #8 y #9 |
+| [#2](https://github.com/Kenyi001/minimoda-test/issues/2) «Comprar ahora» no se puede usar con teclado | accesibilidad | #10 |
+| [#3](https://github.com/Kenyi001/minimoda-test/issues/3) v2: «Agregar al carrito» desaparece en 375 px | visual | V1 |
