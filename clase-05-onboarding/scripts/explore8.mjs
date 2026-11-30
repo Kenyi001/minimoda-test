@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage();
+const U='https://minimoda-navy.vercel.app';
+await p.goto(U+'/creditos',{waitUntil:'networkidle'});
+await p.getByLabel('Monto a financiar').fill('30000'); await p.getByLabel('Cuotas').selectOption({label:'3 cuotas'});
+await p.locator('button:has-text("Solicitar crédito")').last().click(); await p.waitForTimeout(1200);
+console.log((await p.innerText('main')).replace(/\n+/g,' | '));
+await p.screenshot({path:'mm5/creditos-30000-3cuotas.png',fullPage:true});
+await p.goto(U+'/tienda?edad=Beb%C3%A9%20(0-2)',{waitUntil:'networkidle'}); 
+await p.screenshot({path:'mm5/tienda-sin-stock-listado.png',fullPage:true});
+await b.close();
