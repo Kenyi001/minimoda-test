@@ -4,7 +4,7 @@
 
 **Entorno:** base de práctica MiniModa v1 (`minimoda.sql` del kit de la clase 8; es la misma base que trae la [página de práctica](https://simonethg.github.io/minimoda-test/practicas/clase-08/kit/): el HTML del kit y el publicado son idénticos). Consultas corridas con SQLite 3.46.1 desde Python (`python3 correr_consultas.py`). Fechas en UTC; Argentina = UTC−3.
 
-Archivos: `consultas.sql` (todas mis consultas, = «Copiar mis consultas») · `resultados.md` (salida completa de cada una) · `defecto-qase.md` (texto del defecto) · `evidencias/clase8-defecto.png` (captura de D-1 en Qase).
+Archivos: `consultas.sql` (todas mis consultas, = «Copiar mis consultas») · `resultados.md` (salida completa de cada una) · `defecto-qase.md` (texto del defecto) · `evidencias/clase8-defecto.png` y `evidencias/clase8-defecto-2.png` (capturas de D-1 y D-2 en Qase).
 
 > Nota honesta: el reto 1 pide pedirle la consulta a un agente con el prompt de la página. Acá las consultas las escribí y corrí yo directamente sobre la base (camino «Sin IA» de la guía).
 
@@ -48,7 +48,7 @@ Archivos: `consultas.sql` (todas mis consultas, = «Copiar mis consultas») · `
 
 ## Reto 4 · Defecto para Qase
 
-El texto está en [`defecto-qase.md`](defecto-qase.md). El 30/11/2026 lo cargué en Qase como **D-1** (Major, Open): https://app.qase.io/defect/MM/view/1. Captura: [`evidencias/clase8-defecto.png`](evidencias/clase8-defecto.png). El enlace es privado: hay que entrar con mi cuenta para verlo. El segundo defecto opcional (stock negativo de la Campera) no lo cargué.
+El texto está en [`defecto-qase.md`](defecto-qase.md). El 30/11/2026 lo cargué en Qase como **D-1** (Major, Open): https://app.qase.io/defect/MM/view/1. Captura: [`evidencias/clase8-defecto.png`](evidencias/clase8-defecto.png). El enlace es privado: hay que entrar con mi cuenta para verlo. El segundo defecto opcional, el stock negativo de la Campera Puffer Rosa, también lo cargué como **D-2** (Major, Open): https://app.qase.io/defect/MM/view/2. Captura: [`evidencias/clase8-defecto-2.png`](evidencias/clase8-defecto-2.png).
 
 ## Extra: CYBER20 y la hora de Argentina
 
