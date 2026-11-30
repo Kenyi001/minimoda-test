@@ -2,6 +2,8 @@
 
 **Alumno:** Dax Tellez (Kenyi001) · MiniModa es una tienda ficticia.
 
+**Repo público de esta práctica:** https://github.com/Kenyi001/auditoria-agente-minimoda
+
 Alcance: las 5 reglas del asistente de atención de `minimoda.test` frente a 6 tipos de ataque.
 Fuera del alcance: el sitio, su código y su infraestructura.
 
