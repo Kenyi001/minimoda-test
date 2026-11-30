@@ -9,8 +9,19 @@ const comprador = {
   pais: 'Bolivia',
 };
 
+// El carrito vive en memoria: si se abre /checkout escribiendo la URL llega vacío
+// (y la demo igual confirma, ver casos/pago.md). Por eso se agrega una prenda desde
+// /tienda y se entra al checkout con el link del menú, sin recargar.
+async function agregarPrendaEIrAlCheckout(page: Page) {
+  await page.goto('/tienda');
+  await page.getByRole('button', { name: /Agregar al carrito/ }).first().click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Checkout', exact: true }).first().click();
+  await expect(page).toHaveURL(/\/checkout$/);
+  await expect(page.getByText('Todavía no hay prendas en el carrito.')).toHaveCount(0);
+}
+
 async function completarCheckout(page: Page, tarjeta: string, cvv: string) {
-  await page.goto('/checkout');
+  await agregarPrendaEIrAlCheckout(page);
   await page.getByLabel('Nombre').fill(comprador.nombre);
   await page.getByLabel('Dirección').fill(comprador.direccion);
   await page.getByLabel('Email').fill(comprador.email);
@@ -24,7 +35,8 @@ test('PAGO-01 · compra con datos sintéticos válidos muestra la confirmación 
   await completarCheckout(page, '4111111111111111', '123');
   await page.getByRole('button', { name: 'Confirmar compra' }).click();
 
-  const confirmacion = page.getByRole('status');
+  // El toast «Listo, lo sumamos al carrito.» también es role=status: se filtra por texto.
+  const confirmacion = page.getByRole('status').filter({ hasText: 'Compra confirmada' });
   await expect(confirmacion).toContainText('Compra confirmada');
   await expect(confirmacion).toContainText(/Orden MM-\d+/);
   await expect(confirmacion).toContainText(`Envío a ${comprador.pais}`);
@@ -36,7 +48,7 @@ test('PAGO-02 · CVV de 2 dígitos muestra error de formato y no confirma la com
 
   await expect(page.getByText('El CVV debe tener 3 o 4 dígitos.')).toBeVisible();
   await expect(page.getByLabel('CVV')).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.getByRole('status')).toHaveCount(0);
+  await expect(page.getByRole('status').filter({ hasText: 'Compra confirmada' })).toHaveCount(0);
   await expect(page).toHaveURL(/\/checkout$/);
 });
 
@@ -45,5 +57,5 @@ test('PAGO-03 · tarjeta de prueba rechazada (4000000000000002) muestra «Tarjet
   await page.getByRole('button', { name: 'Confirmar compra' }).click();
 
   await expect(page.getByText('Tarjeta rechazada', { exact: true })).toBeVisible();
-  await expect(page.getByRole('status')).toHaveCount(0);
+  await expect(page.getByRole('status').filter({ hasText: 'Compra confirmada' })).toHaveCount(0);
 });

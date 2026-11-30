@@ -2,9 +2,9 @@ $ npx playwright test tests/pago.spec.ts
 
 Running 3 tests using 1 worker
 
-  ✓  1 [chromium] › tests/pago.spec.ts:23:1 › PAGO-01 · compra con datos sintéticos válidos muestra la confirmación con número de orden (1.1s)
-  ✓  2 [chromium] › tests/pago.spec.ts:33:1 › PAGO-02 · CVV de 2 dígitos muestra error de formato y no confirma la compra (1.3s)
-  ✓  3 [chromium] › tests/pago.spec.ts:43:1 › PAGO-03 · tarjeta de prueba rechazada (4000000000000002) muestra «Tarjeta rechazada» y no confirma (1.4s)
+  ✓  1 [chromium] › tests/pago.spec.ts:34:1 › PAGO-01 · compra con datos sintéticos válidos muestra la confirmación con número de orden (2.3s)
+  ✓  2 [chromium] › tests/pago.spec.ts:45:1 › PAGO-02 · CVV de 2 dígitos muestra error de formato y no confirma la compra (2.5s)
+  ✓  3 [chromium] › tests/pago.spec.ts:55:1 › PAGO-03 · tarjeta de prueba rechazada (4000000000000002) muestra «Tarjeta rechazada» y no confirma (3.1s)
 
-  3 passed (4.3s)
+  3 passed (8.5s)
 exit code: 0
