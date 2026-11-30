@@ -1,0 +1,27 @@
+meta {
+  name: C4c Leer carrito
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/carritos/{{carritoId}}
+  body: none
+  auth: none
+}
+
+tests {
+  // C4 · secuencia (3/3) · Contrato: paths./carritos/{carritoId}.get.responses.200 + components.schemas.ItemCarrito
+  test("C4c · 200 y el carrito leído tiene el item agregado", function () {
+    expect(res.getStatus()).to.equal(200);
+    const item = res.getBody().items.find(function (i) { return i.productoId === 3; });
+    expect(item).to.be.an("object");
+    expect(item.cantidad).to.equal(1);
+  });
+  test("C4c · precioUnitario y subtotal son números (ItemCarrito)", function () {
+    const item = res.getBody().items[0];
+    expect(item.precioUnitario).to.be.a("number");
+    expect(item.subtotal).to.be.a("number");
+    expect(res.getBody().subtotal).to.be.a("number");
+  });
+}

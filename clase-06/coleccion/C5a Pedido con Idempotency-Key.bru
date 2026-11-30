@@ -1,0 +1,36 @@
+meta {
+  name: C5a Pedido con Idempotency-Key
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/pedidos
+  body: json
+  auth: none
+}
+
+headers {
+  Idempotency-Key: clase6-001
+}
+
+body:json {
+  {
+    "carritoId": "{{carritoId}}",
+    "email": "ana.prueba@example.com",
+    "tarjeta": "4111111111111111"
+  }
+}
+
+script:post-response {
+  bru.setVar("pedidoId", res.getBody().id);
+}
+
+tests {
+  // C5 · idempotencia (1/2) · Contrato: paths./pedidos.post.responses.201 + components.schemas.Pedido
+  test("C5a · 201 y pedido confirmado", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().estado).to.equal("confirmado");
+    expect(res.getBody().total).to.be.a("number");
+  });
+}

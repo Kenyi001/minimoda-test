@@ -1,0 +1,33 @@
+meta {
+  name: C3 Filtro max inclusivo valor limite
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/productos?max=5600&limite=50
+  body: none
+  auth: none
+}
+
+params:query {
+  max: 5600
+  limite: 50
+}
+
+tests {
+  // C3 · valor límite · Contrato: paths./productos.get.parameters[max]
+  // "Precio máximo, inclusive: devuelve los productos con precio menor o igual a max."
+  // 5600 es el precio exacto del producto 3 (Gorrito de Lana Osito).
+  test("C3 · 200 con el esquema ListaProductos", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().productos).to.be.an("array");
+  });
+  test("C3 · todos los productos tienen precio <= 5600", function () {
+    res.getBody().productos.forEach(function (p) { expect(p.precio).to.be.at.most(5600); });
+  });
+  test("C3 · incluye el producto con precio exactamente 5600 (id 3)", function () {
+    const ids = res.getBody().productos.map(function (p) { return p.id; });
+    expect(ids).to.include(3);
+  });
+}

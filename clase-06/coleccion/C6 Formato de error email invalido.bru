@@ -1,0 +1,43 @@
+meta {
+  name: C6 Formato de error email invalido
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/pedidos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "carritoId": "{{carritoC6}}",
+    "email": "esto-no-es-un-email",
+    "tarjeta": "4111111111111111"
+  }
+}
+
+script:pre-request {
+  // Carrito nuevo con un producto, así el único problema del cuerpo es el email
+  const base = bru.getEnvVar("baseUrl");
+  const c = await bru.sendRequest({ method: "POST", url: base + "/carritos" });
+  await bru.sendRequest({ method: "POST", url: base + "/carritos/" + c.data.id + "/items", headers: { "Content-Type": "application/json" }, data: { productoId: 1, cantidad: 1 } });
+  bru.setVar("carritoC6", c.data.id);
+}
+
+tests {
+  // C6 · formato de error · Contrato: paths./pedidos.post.responses.400 ("Cuerpo inválido (email, ...)")
+  // + components.schemas.Error: required [codigo, mensaje, detalles]; codigo string, mensaje string, detalles array de string
+  test("C6 · 400 con email inválido", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+  test("C6 · Error.codigo y Error.mensaje son string", function () {
+    expect(res.getBody().codigo).to.be.a("string");
+    expect(res.getBody().mensaje).to.be.a("string");
+  });
+  test("C6 · Error.detalles es una lista de strings", function () {
+    expect(res.getBody().detalles).to.be.an("array");
+    res.getBody().detalles.forEach(function (d) { expect(d).to.be.a("string"); });
+  });
+}
