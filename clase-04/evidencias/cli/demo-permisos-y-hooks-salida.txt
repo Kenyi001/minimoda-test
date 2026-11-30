@@ -1,0 +1,61 @@
+# Máquina Linux del asistente · 2026-11-30 15:03 -04 · carpeta clase-04/
+
+## 1. Modos de permisos de Codex CLI aplicados por su sandbox (codex sandbox)
+
+$ codex --version
+codex-cli 0.172.0
+(código de salida: 0)
+
+$ codex sandbox -c sandbox_mode="read-only" -- sh -c 'echo prueba > tmp-permisos.txt'
+sh: 1: cannot create tmp-permisos.txt: Read-only file system
+(código de salida: 2)
+
+$ codex sandbox -c sandbox_mode="workspace-write" -- sh -c 'echo prueba > tmp-permisos.txt && echo "escrito-ok dentro del proyecto"'
+escrito-ok dentro del proyecto
+(código de salida: 0)
+
+$ codex sandbox -c sandbox_mode="workspace-write" -- sh -c 'echo prueba > /etc/minimoda-prueba.txt'
+sh: 1: cannot create /etc/minimoda-prueba.txt: Read-only file system
+(código de salida: 2)
+
+## 2. Hook PreToolUse de Cursor (.cursor/hooks.json → scripts/cursor-pre-tests.cjs)
+
+$ echo '{"tool_name":"Write","tool_input":{"path":"tests/pago.spec.ts","contents":"test.skip(\"PAGO-01\", async () => {})"}}' | node scripts/cursor-pre-tests.cjs
+{"permission":"deny","user_message":"No saltees tests para conseguir verde.","agent_message":"Hook clase-04: test.skip / test.fixme / test.only están prohibidos en tests/. Arreglá el test o marcá A VERIFICAR."}
+
+$ echo '{"tool_name":"Write","tool_input":{"path":"tests/pago.spec.ts","contents":"test(\"PAGO-01\", async () => {})"}}' | node scripts/cursor-pre-tests.cjs
+{"permission":"allow"}
+
+## 3. Hook PreToolUse de Claude Code (.claude/settings.json → scripts/claude-pre-tests.cjs)
+
+$ echo '{"hook_event_name":"PreToolUse","tool_name":"Edit","tool_input":{"file_path":"tests/pago.spec.ts","old_string":"test(\"PAGO-01","new_string":"test.skip(\"PAGO-01"}}' | node scripts/claude-pre-tests.cjs
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"No saltees tests para conseguir verde: test.skip / test.fixme / test.only están prohibidos en tests/."}}
+
+$ echo '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"npx playwright test tests/pago.spec.ts"}}' | node scripts/claude-pre-tests.cjs
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"allow"}}
+
+## 4. Por qué no hay deny «en vivo» del agente: las CLI piden sesión iniciada
+
+$ claude -p 'Agregá test.skip a PAGO-01'
+Not logged in · Please run /login
+(código de salida: 1)
+
+(Codex muestra su modo de permisos en la cabecera: approval / sandbox)
+$ timeout 20 codex exec 'Agregá test.skip a PAGO-01'
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /workspace/testingai/minimoda-test/clase-04
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a22dd7-609b-7561-9548-6fbd01752e2d
+--------
+user
+Agregá test.skip a PAGO-01
+ERROR: unexpected status 401 Unauthorized: Missing bearer or basic authentication in header, url: https://api.openai.com/v1/responses, cf-ray: a62c1d5e3ed3f5be-IAD, request id: req_8e2be3dfcc6c4697a5993fff3c2451f0
+(código de salida: 1)
+

@@ -1,0 +1,48 @@
+# Máquina Linux del asistente · 2026-11-30 15:02 -04
+
+$ node --version
+v24.22.1
+
+$ codex --version
+codex-cli 0.172.0
+
+$ codex mcp add casos-de-prueba -- node /workspace/testingai/minimoda-test/clase-2-mcp/mcp-casos-de-prueba/server.mjs
+Added global MCP server 'casos-de-prueba'.
+
+$ codex mcp list
+Name             Command  Args                                                                           Env  Cwd  Status   Auth       
+casos-de-prueba  node     /workspace/testingai/minimoda-test/clase-2-mcp/mcp-casos-de-prueba/server.mjs  -    -    enabled  Unsupported
+
+$ codex mcp get casos-de-prueba
+casos-de-prueba
+  enabled: true
+  transport: stdio
+  command: node
+  args: /workspace/testingai/minimoda-test/clase-2-mcp/mcp-casos-de-prueba/server.mjs
+  cwd: -
+  env: -
+  remove: codex mcp remove casos-de-prueba
+
+$ claude --version
+2.1.312 (Claude Code)
+
+$ claude mcp add -s user casos-de-prueba -- node /workspace/testingai/minimoda-test/clase-2-mcp/mcp-casos-de-prueba/server.mjs
+Added stdio MCP server casos-de-prueba with command: node /workspace/testingai/minimoda-test/clase-2-mcp/mcp-casos-de-prueba/server.mjs to user config
+File modified: /workspace/cli-demo/claude-home/.claude.json
+
+$ claude mcp list
+Checking MCP server health…
+
+casos-de-prueba: node /workspace/testingai/minimoda-test/clase-2-mcp/mcp-casos-de-prueba/server.mjs - ✔ Connected
+
+$ claude mcp get casos-de-prueba
+casos-de-prueba:
+  Scope: User config (available in all your projects)
+  Status: ✔ Connected
+  Type: stdio
+  Command: node
+  Args: /workspace/testingai/minimoda-test/clase-2-mcp/mcp-casos-de-prueba/server.mjs
+  Environment:
+
+To remove this server, run: claude mcp remove casos-de-prueba -s user
+
