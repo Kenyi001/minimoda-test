@@ -1,0 +1,25 @@
+meta {
+  name: C7 Buscar remera
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/productos/buscar?q=remera
+  body: none
+  auth: none
+}
+
+params:query {
+  q: remera
+}
+
+tests {
+  // Búsqueda que se carga con k6 · Contrato: paths./productos/buscar.get.responses.200 + components.schemas.ResultadoBusqueda
+  test("C7 · 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("C7 · productos es una lista", function () {
+    expect(res.getBody().productos).to.be.an("array");
+  });
+}

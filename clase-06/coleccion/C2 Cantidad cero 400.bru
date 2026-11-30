@@ -1,0 +1,35 @@
+meta {
+  name: C2 Cantidad cero 400
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/carritos/{{carritoC2}}/items
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "productoId": 3,
+    "cantidad": 0
+  }
+}
+
+script:pre-request {
+  // Crea un carrito nuevo para este caso (POST /carritos → 201, components.schemas.Carrito)
+  const r = await bru.sendRequest({ method: "POST", url: bru.getEnvVar("baseUrl") + "/carritos" });
+  bru.setVar("carritoC2", r.data.id);
+}
+
+tests {
+  // C2 · negativo · Contrato: components.schemas.NuevoItem.properties.cantidad.minimum = 1
+  // y paths./carritos/{carritoId}/items.post.responses.400 ("Cuerpo inválido: productoId o cantidad fuera de regla.")
+  test("C2 · 400 si cantidad = 0", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+  test("C2 · el error tiene el esquema Error", function () {
+    expect(res.getBody()).to.include.keys("codigo", "mensaje", "detalles");
+  });
+}

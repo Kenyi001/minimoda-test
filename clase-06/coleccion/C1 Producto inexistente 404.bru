@@ -1,0 +1,22 @@
+meta {
+  name: C1 Producto inexistente 404
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/productos/999
+  body: none
+  auth: none
+}
+
+tests {
+  // C1 · negativo · Contrato: paths./productos/{id}.get.responses.404 ("No existe un producto con ese id.", schema Error)
+  test("C1 · 404 si el producto no existe", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+  test("C1 · el cuerpo es el esquema Error (codigo, mensaje, detalles)", function () {
+    expect(res.getBody()).to.be.an("object");
+    expect(res.getBody()).to.include.keys("codigo", "mensaje", "detalles");
+  });
+}

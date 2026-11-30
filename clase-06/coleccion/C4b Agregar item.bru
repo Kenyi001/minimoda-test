@@ -1,0 +1,26 @@
+meta {
+  name: C4b Agregar item
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/carritos/{{carritoId}}/items
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "productoId": 3,
+    "cantidad": 1
+  }
+}
+
+tests {
+  // C4 · secuencia (2/3) · Contrato: paths./carritos/{carritoId}/items.post.responses.201 ("Devuelve el carrito completo")
+  test("C4b · 201 al agregar el producto 3", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().id).to.equal(bru.getVar("carritoId"));
+  });
+}

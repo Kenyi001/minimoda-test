@@ -1,0 +1,69 @@
+$ cd clase-06/coleccion && bru run --env local   # 30/11/2026 11:54 BOT, API local MODO=con-defectos
+00 Reset datos locales (204 No Content) - 30 ms
+Tests
+   ✓ 204 al reiniciar los datos locales
+C1 Producto inexistente 404 (200 OK) - 4 ms
+Tests
+   ✕ C1 · 404 si el producto no existe
+      expected 200 to equal 404
+   ✕ C1 · el cuerpo es el esquema Error (codigo, mensaje, detalles)
+      expected { producto: null } to contain keys 'codigo', 'mensaje', and 'detalles'
+C2 Cantidad cero 400 (201 Created) - 3 ms
+Tests
+   ✕ C2 · 400 si cantidad = 0
+      expected 201 to equal 400
+   ✕ C2 · el error tiene el esquema Error
+      expected { id: 'c-1', estado: 'abierto', …(2) } to contain keys 'codigo', 'mensaje', and 'detalles'
+C3 Filtro max inclusivo valor limite (200 OK) - 3 ms
+Tests
+   ✕ C3 · incluye el producto con precio exactamente 5600 (id 3)
+      expected [] to include 3
+   ✓ C3 · 200 con el esquema ListaProductos
+   ✓ C3 · todos los productos tienen precio <= 5600
+C4a Crear carrito (201 Created) - 3 ms
+Tests
+   ✓ C4a · 201 y carrito abierto, vacío
+C4b Agregar item (201 Created) - 3 ms
+Tests
+   ✓ C4b · 201 al agregar el producto 3
+C4c Leer carrito (200 OK) - 3 ms
+Tests
+   ✕ C4c · precioUnitario y subtotal son números (ItemCarrito)
+      expected '5600' to be a number
+   ✓ C4c · 200 y el carrito leído tiene el item agregado
+C5a Pedido con Idempotency-Key (201 Created) - 4 ms
+Tests
+   ✓ C5a · 201 y pedido confirmado
+C5b Repetir mismo pedido (201 Created) - 3 ms
+Tests
+   ✓ C5b · 201 (misma respuesta que el primer pedido)
+   ✓ C5b · devuelve el MISMO pedido (mismo id)
+   ✓ C5b · encabezado Idempotent-Replayed: true
+C6 Formato de error email invalido (500 Internal Server Error) - 3 ms
+Tests
+   ✕ C6 · 400 con email inválido
+      expected 500 to equal 400
+   ✕ C6 · Error.codigo y Error.mensaje son string
+      expected undefined to be a string
+   ✕ C6 · Error.detalles es una lista de strings
+      expected undefined to be an array
+C7 Buscar remera (200 OK) - 35 ms
+Tests
+   ✓ C7 · 200
+   ✓ C7 · productos es una lista
+
+📊 Execution Summary
+┌───────────────┬─────────────────────────┐
+│ Metric        │         Result          │
+├───────────────┼─────────────────────────┤
+│ Status        │         ✗ FAIL          │
+├───────────────┼─────────────────────────┤
+│ Requests      │ 11 (6 Passed, 5 Failed) │
+├───────────────┼─────────────────────────┤
+│ Tests         │          12/21          │
+├───────────────┼─────────────────────────┤
+│ Assertions    │           0/0           │
+├───────────────┼─────────────────────────┤
+│ Duration (ms) │          2218           │
+└───────────────┴─────────────────────────┘
+exit code: 1

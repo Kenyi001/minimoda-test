@@ -1,0 +1,18 @@
+meta {
+  name: 00 Reset datos locales
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/reset
+  body: none
+  auth: none
+}
+
+tests {
+  // Contrato: paths./reset.post.responses.204 (solo API local)
+  test("204 al reiniciar los datos locales", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}
