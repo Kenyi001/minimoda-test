@@ -1,0 +1,39 @@
+$ npx playwright test tests/pago.spec.ts -g PAGO-01 --reporter=list   # con el clic en «Confirmar compra» comentado
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/pago.spec.ts:23:1 › PAGO-01 · compra con datos sintéticos válidos muestra la confirmación con número de orden (6.2s)
+
+
+  1) [chromium] › tests/pago.spec.ts:23:1 › PAGO-01 · compra con datos sintéticos válidos muestra la confirmación con número de orden 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('status')
+    Expected substring: "Compra confirmada"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('status') with timeout 5000ms
+      - waiting for getByRole('status')
+
+
+      26 |
+      27 |   const confirmacion = page.getByRole('status');
+    > 28 |   await expect(confirmacion).toContainText('Compra confirmada');
+         |                              ^
+      29 |   await expect(confirmacion).toContainText(/Orden MM-\d+/);
+      30 |   await expect(confirmacion).toContainText(`Envío a ${comprador.pais}`);
+      31 | });
+        at /tmp/mm-c4/clase-04/tests/pago.spec.ts:28:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/pago-PAGO-01-·-compra-con--4b97b-rmación-con-número-de-orden-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pago-PAGO-01-·-compra-con--4b97b-rmación-con-número-de-orden-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/pago.spec.ts:23:1 › PAGO-01 · compra con datos sintéticos válidos muestra la confirmación con número de orden 
+exit code: 1
