@@ -1,0 +1,12 @@
+$ npx playwright test
+
+Running 5 tests using 1 worker
+
+  ✓  1 [chromium] › tests/example.spec.ts:3:1 › has title (1.6s)
+  ✓  2 [chromium] › tests/example.spec.ts:10:1 › get started link (1.8s)
+  ✓  3 [chromium] › tests/pago.spec.ts:34:1 › PAGO-01 · compra con datos sintéticos válidos muestra la confirmación con número de orden (2.2s)
+  ✓  4 [chromium] › tests/pago.spec.ts:45:1 › PAGO-02 · CVV de 2 dígitos muestra error de formato y no confirma la compra (3.4s)
+  ✓  5 [chromium] › tests/pago.spec.ts:55:1 › PAGO-03 · tarjeta de prueba rechazada (4000000000000002) muestra «Tarjeta rechazada» y no confirma (2.0s)
+
+  5 passed (11.6s)
+exit code: 0

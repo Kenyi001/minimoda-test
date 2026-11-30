@@ -1,0 +1,6 @@
+$ printf '%s' '{"tool_name":"Write","tool_input":{"path":"tests/pago.spec.ts","contents":"test.skip(\"PAGO-01\")"}}' | node scripts/cursor-pre-tests.cjs
+{"permission":"deny","user_message":"No saltees tests para conseguir verde.","agent_message":"Hook clase-04: test.skip / test.fixme / test.only están prohibidos en tests/. Arreglá el test o marcá A VERIFICAR."}
+
+$ printf '%s' '{"tool_name":"Write","tool_input":{"path":"tests/pago.spec.ts","contents":"test(\"PAGO-01 · ok\", async () => {})"}}' | node scripts/cursor-pre-tests.cjs
+{"permission":"allow"}
+

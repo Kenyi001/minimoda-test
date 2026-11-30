@@ -1,0 +1,6 @@
+---
+description: Reglas de la práctica MiniModa (Clase 4)
+alwaysApply: true
+---
+Seguí siempre `AGENTS.md`. Cuando trabajes bajo `tests/`, seguí también `tests/AGENTS.md`.
+Si una regla no se puede cumplir, frená y explicá por qué. Marcá A VERIFICAR lo que no viste en la UI.

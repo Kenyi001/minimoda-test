@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "node scripts/cursor-pre-tests.cjs",
+        "matcher": "Write|Edit|Shell"
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "node scripts/cursor-after-edit.cjs"
+      }
+    ]
+  }
+}

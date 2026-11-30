@@ -1,0 +1,26 @@
+$ npx playwright test tests/pago.spec.ts -g PAGO-01 --reporter=list   # con el clic en «Confirmar compra» comentado
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/pago.spec.ts:34:1 › PAGO-01 · compra con datos sintéticos válidos muestra la confirmación con número de orden (6.9s)
+
+
+  1) [chromium] › tests/pago.spec.ts:34:1 › PAGO-01 · compra con datos sintéticos válidos muestra la confirmación con número de orden 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('status').filter({ hasText: 'Compra confirmada' })
+    Expected substring: "Compra confirmada"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('status').filter({ hasText: 'Compra confirmada' }) with timeout 5000ms
+      - waiting for getByRole('status').filter({ hasText: 'Compra confirmada' })
+
+
+      38 |   // El toast «Listo, lo sumamos al carrito.» también es role=status: se filtra por texto.
+      39 |   const confirmacion = page.getByRole('status').filter({ hasText: 'Compra confirmada' });
+    > 40 |   await expect(confirmacion).toContainText('Compra confirmada');
+         |                              ^
+      41 |   await expect(confirmacion).toContainText(/Orden MM-\d+/);
