@@ -1,0 +1,65 @@
+# Orca 48.1, AT-SPI2 version: 2.56.2 · Chrome 156.0.8078.47 · Tab ×17 hasta el email, escribir «correo-malo», Tab a «Suscribirme» y Enter (¿anuncia el error?)
+# Página: https://simonethg.github.io/minimoda-test/practicas/clase-07/kit/ · 30/11/2026 (hora de Bolivia, UTC-4)
+# Cada línea es lo que Orca mandó a la voz (SPEECH OUTPUT del log de depuración). Las líneas «tab», «b», «g», «return» son el eco de la tecla.
+
+15:12:48  Screen reader on.
+15:12:53  Untitled - Google Chrome frame
+15:12:53  Finished loading Campera polar infantil · MiniModa (página de práctica).
+15:12:53  Page has 3 landmarks, 4 headings, 1 form, 1 table, 5 unvisited links.
+15:13:01  tab
+15:13:03  tab
+15:13:03  banner
+15:13:03  MiniModa link.
+15:13:04  tab
+15:13:04  navigation
+15:13:04  Bebés link.
+15:13:06  tab
+15:13:06  Niñas link.
+15:13:08  tab
+15:13:08  Niños link.
+15:13:09  tab
+15:13:09  Ofertas link.
+15:13:11  tab
+15:13:11  leaving navigation.
+15:13:11  button.
+15:13:12  tab
+15:13:12  leaving banner.
+15:13:12  main content
+15:13:12  2 toggle button not pressed.
+15:13:14  tab
+15:13:14  4 toggle button not pressed.
+15:13:16  tab
+15:13:16  6 toggle button pressed.
+15:13:17  tab
+15:13:17  8 toggle button not pressed.
+15:13:19  tab
+15:13:19  10 toggle button not pressed.
+15:13:20  tab
+15:13:21  12 toggle button not pressed.
+15:13:22  tab
+15:13:22  Guía de talles button.
+15:13:24  tab
+15:13:24  Cantidad spin button 1.
+15:13:24  Focus mode
+15:13:25  tab
+15:13:25  btn-primary button.
+15:13:25  Browse mode
+15:13:27  tab
+15:13:27  leaving main content.
+15:13:27  Tu email entry.
+15:13:27  Focus mode
+15:13:30  c
+15:13:30  o
+15:13:30  r
+15:13:30  r
+15:13:30  e
+15:13:30  o
+15:13:30  -
+15:13:30  m
+15:13:30  a
+15:13:30  l
+15:13:30  o
+15:13:31  misspelled
+15:13:32  tab
+15:13:32  Suscribirme button.
+15:13:32  Browse mode

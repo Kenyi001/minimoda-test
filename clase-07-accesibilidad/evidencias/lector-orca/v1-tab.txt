@@ -1,0 +1,58 @@
+# Orca 48.1, AT-SPI2 version: 2.56.2 · Chrome 156.0.8078.47 · Recorrido con Tab ×20 desde el inicio de la página (v1)
+# Página: https://simonethg.github.io/minimoda-test/practicas/clase-07/kit/ · 30/11/2026 (hora de Bolivia, UTC-4)
+# Cada línea es lo que Orca mandó a la voz (SPEECH OUTPUT del log de depuración). Las líneas «tab», «b», «g», «return» son el eco de la tecla.
+
+15:06:56  Screen reader on.
+15:07:00  Untitled - Google Chrome frame
+15:07:00  Loading.  Please wait.
+15:07:00  Finished loading Campera polar infantil · MiniModa (página de práctica).
+15:07:00  Page has 3 landmarks, 4 headings, 1 form, 1 table, 5 unvisited links.
+15:07:08  tab
+15:07:10  tab
+15:07:10  banner
+15:07:10  MiniModa link.
+15:07:12  tab
+15:07:12  navigation
+15:07:12  Bebés link.
+15:07:13  tab
+15:07:13  Niñas link.
+15:07:15  tab
+15:07:15  Niños link.
+15:07:16  tab
+15:07:17  Ofertas link.
+15:07:18  tab
+15:07:18  leaving navigation.
+15:07:18  button.
+15:07:20  tab
+15:07:20  leaving banner.
+15:07:20  main content
+15:07:20  2 toggle button not pressed.
+15:07:21  tab
+15:07:21  4 toggle button not pressed.
+15:07:23  tab
+15:07:23  6 toggle button pressed.
+15:07:25  tab
+15:07:25  8 toggle button not pressed.
+15:07:26  tab
+15:07:26  10 toggle button not pressed.
+15:07:28  tab
+15:07:28  12 toggle button not pressed.
+15:07:29  tab
+15:07:29  Guía de talles button.
+15:07:31  tab
+15:07:31  Cantidad spin button 1.
+15:07:31  Focus mode
+15:07:33  tab
+15:07:33  btn-primary button.
+15:07:33  Browse mode
+15:07:34  tab
+15:07:34  leaving main content.
+15:07:34  Tu email entry.
+15:07:34  Focus mode
+15:07:36  tab
+15:07:36  Suscribirme button.
+15:07:36  Browse mode
+15:07:38  tab
+15:07:38  leaving form.
+15:07:38  Aceptar button.
+15:07:39  tab
