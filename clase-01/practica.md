@@ -30,8 +30,8 @@
 2. Calidad de los casos: el chat salió más aterrizado (límites reales de contraseña y edad, los 9 países, casos de 7 caracteres, edad 12 y 120). Canvas armó casos útiles en general (formulario vacío, email sin `@`, nombre con espacios) pero partió de reglas genéricas (edad 17/18).
 3. Cuántas cosas inventó: Canvas admitió que no pudo acceder a la página en vivo y marcó casi todas las reglas como «A VERIFICAR», así que quedó menos anclado. Aun así conjeturó edad mínima 18, contraseña de 6 u 8 y largo de nombre 2 / 50-100. El chat dio valores concretos que, al verificarlos el 30/11/2026 contra el HTML/JS y las capturas de `evidencias/`, sí coinciden con la app; los mensajes los dejó en «A VERIFICAR».
 
-## 6. Mis 3 mejores casos (para cargar en Qase, proyecto MiniModa)
-Revisados contra la página real el 28/11/2026 (el caso 3 también el 30/11/2026) y contra el JS de `/registro` el 30/11/2026. **PENDIENTE:** todavía no tengo cuenta en Qase, así que no los cargué ni saqué capturas de la suite (`evidencias/qase-suite-casos.png`) ni de cada caso. Las capturas de `evidencias/ejemplo-profe/` son el ejemplo de la profe, no las mías.
+## 6. Mis 3 mejores casos (cargados en Qase, proyecto MiniModa)
+Revisados contra la página real el 28/11/2026 (el caso 3 también el 30/11/2026) y contra el JS de `/registro` el 30/11/2026. El 30/11/2026 los cargué en mi proyecto privado de Qase **MM** (MiniModa): https://app.qase.io/project/MM, suite «Clase 1 · Registro». Los IDs reales son **MM-1**, **MM-2** y **MM-3** (en el ejemplo de la profe, en `evidencias/ejemplo-profe/`, se numeraban MM-4, MM-5 y MM-6; esas capturas no son las mías). Suite: `evidencias/qase-suite-casos.png`. Los enlaces de Qase son privados: hay que entrar con mi cuenta para verlos.
 
 ### Caso 1: Registro: alta exitosa con datos válidos
 - Tipo / prioridad: functional / high
@@ -45,7 +45,7 @@ Revisados contra la página real el 28/11/2026 (el caso 3 también el 30/11/2026
   6. Marcar "Acepto los términos y condiciones"
   7. Clic en "Crear cuenta"
 - Resultado esperado: Aparece arriba el mensaje verde "¡Registro exitoso! Bienvenido/a a MiniModa, Ana Prueba. Te enviamos un email de bienvenida (ver Bandeja)." y no se muestra ningún error.
-- Evidencia de la página: `evidencias/07-registro-exitoso.png`. Evidencia de Qase: **PENDIENTE**.
+- Evidencia de la página: `evidencias/07-registro-exitoso.png`. Evidencia de Qase: `evidencias/qase-MM-1-alta-exitosa.png` (MM-1, functional, high).
 
 ### Caso 2: Registro: contraseña de 7 caracteres (límite inferior - 1)
 - Tipo / prioridad: boundary / high
@@ -56,7 +56,7 @@ Revisados contra la página real el 28/11/2026 (el caso 3 también el 30/11/2026
   3. Clic en "Crear cuenta"
   4. Repetir con `Prueba12` (8 caracteres)
 - Resultado esperado: Con 7 caracteres no registra, arriba dice "Revisá los campos marcados." y bajo Contraseña "La contraseña debe tener al menos 8 caracteres.". Con 8 caracteres no aparece error de contraseña.
-- Evidencia de la página: `evidencias/04-password-7.png`. Evidencia de Qase: **PENDIENTE**.
+- Evidencia de la página: `evidencias/04-password-7.png`. Evidencia de Qase: `evidencias/qase-MM-2-password-7-caracteres.png` (MM-2, high).
 
 ### Caso 3: Registro: edad fuera de rango (12 y 121)
 - Tipo / prioridad: boundary / medium
@@ -67,7 +67,7 @@ Revisados contra la página real el 28/11/2026 (el caso 3 también el 30/11/2026
   3. Cambiar Edad a `121` y clic en "Crear cuenta"
   4. Cambiar Edad a `13` y luego a `120`
 - Resultado esperado: Con 12 y 121 no registra y bajo Edad aparece "La edad debe estar entre 13 y 120.". Con 13 y 120 se acepta sin error de edad.
-- Evidencia de la página: `evidencias/registro-edad-12.png` (edad 12 → «La edad debe estar entre 13 y 120.», sin registro; 30/11/2026). Las pruebas de 121, 13 y 120 las confirmé en el JS de la página el 30/11/2026 (`t < 13 || t > 120`); no tengo captura de esas tres. Evidencia de Qase: **PENDIENTE**.
+- Evidencia de la página: `evidencias/registro-edad-12.png` (edad 12 → «La edad debe estar entre 13 y 120.», sin registro; 30/11/2026). Las pruebas de 121, 13 y 120 las confirmé en el JS de la página el 30/11/2026 (`t < 13 || t > 120`); no tengo captura de esas tres. Evidencia de Qase: `evidencias/qase-MM-3-edad-fuera-de-rango.png` (MM-3, medium).
 
 ### Hallazgo extra (posible bug)
 - Registrar dos veces el mismo email (`ana.prueba+64703@example.com`) muestra otra vez "¡Registro exitoso!" sin ningún aviso de email duplicado.

@@ -1,5 +1,7 @@
 # Defecto para Qase (pegar en Defects › Create new defect)
 
+Cargado el 30/11/2026 (hora de Bolivia, UTC-4) en mi proyecto privado de Qase **MM** como **D-1** (Severity: Major, Status: Open): https://app.qase.io/defect/MM/view/1. Captura: `evidencias/clase8-defecto.png`. Lo reportó Dax Kenji Tellez Duran a las 14:03:19 (hora de Bolivia, UTC-4). El enlace es privado: hay que entrar con mi cuenta para verlo. El segundo defecto opcional (stock negativo de la Campera Puffer Rosa) no lo cargué.
+
 **Defect title:** MODA15 descuenta también sobre el envío en la versión 2.4.0 (16 de 44 pedidos)
 
 **Severity:** Major. La compra se completa, pero se cobra de menos en cada pedido afectado y Finanzas ya detectó la diferencia.
@@ -56,6 +58,8 @@
 ---
 
 # Defecto 2 (opcional): stock negativo de la Campera Puffer Rosa
+
+**No cargado en Qase.** Lo dejo acá como texto por si más adelante quiero reportarlo.
 
 **Defect title:** Se vendieron 3 Camperas Puffer Rosa sin stock (stock_actual = −3)
 

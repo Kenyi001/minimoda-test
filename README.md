@@ -2,20 +2,20 @@
 
 Soy Dax Tellez (Kenyi001). Este es mi repo de práctica del curso **TestingAI** de AcademiaQA. Acá está lo que hice como tester sobre **MiniModa**, una tienda online ficticia de ropa para chicos (https://minimoda-navy.vercel.app/). No está el código de la tienda, solo mis casos, scripts, informes y evidencias.
 
-**Cómo trabajé:** me apoyé en un asistente de IA que corrió las herramientas en una máquina Linux (Playwright, Lighthouse, axe, SQLite, Bruno, k6, Python). Todos los números de abajo salen de esas corridas reales y están en los archivos de cada carpeta. Lo que no se pudo hacer sin mis cuentas (Qase, Data Studio, mi propia CLI) está marcado como **PENDIENTE**. Cuando usé un sustituto, lo digo.
+**Cómo trabajé:** me apoyé en un asistente de IA que corrió las herramientas en una máquina Linux (Playwright, Lighthouse, axe, SQLite, Bruno, k6, Python). Todos los números de abajo salen de esas corridas reales y están en los archivos de cada carpeta. Qase (proyecto privado [MM](https://app.qase.io/project/MM); hay que entrar con mi cuenta para verlo) y Data Studio ya están hechos. Lo que todavía falta de mi lado está en el [Resumen de pendientes](#resumen-de-pendientes-los-hago-yo). Cuando usé un sustituto, lo digo.
 
 ## Índice
 
 | Clase | Tema | Carpeta / PR | Estado |
 |---|---|---|---|
-| 1 | Casos del registro con IA | [clase-01/](clase-01/) | Gemini (chat y Canvas) hecho · 3 casos y capturas de la página listos · falta cargarlos en mi Qase |
+| 1 | Casos del registro con IA | [clase-01/](clase-01/) | Lista · Gemini (chat y Canvas) · 3 casos en Qase (MM-1 a MM-3, suite «Clase 1 · Registro») |
 | 2 | MCP y optimización de tareas | [clase-2-mcp/](clase-2-mcp/) | MCP propio y Playwright MCP probados · falta conectarlo desde mi CLI (`/mcp`) |
-| 3 | Seguridad de agentes de IA | [auditoria-agente-minimoda/](auditoria-agente-minimoda/) | Lista · la guía pide un repo propio con ese nombre |
+| 3 | Seguridad de agentes de IA | [auditoria-agente-minimoda/](auditoria-agente-minimoda/) · [repo público](https://github.com/Kenyi001/auditoria-agente-minimoda) | Lista |
 | 4 | Checkout automatizado con Playwright | [PR #4](https://github.com/Kenyi001/minimoda-test/pull/4) · rama `practica/clase4-checkout` | Lista · faltan capturas de mi CLI |
-| 5 | Onboarding: kit vs. app | [clase-05-onboarding/](clase-05-onboarding/) | Lista · falta Qase e issues en el repo de la profe |
+| 5 | Onboarding: kit vs. app | [clase-05-onboarding/](clase-05-onboarding/) | Lista · suite y run en Qase (MM-4 a MM-6, run 1 Failed) · issues #15 a #19 |
 | 6 | API y carga (Bruno + k6) | [PR #8](https://github.com/Kenyi001/minimoda-test/pull/8) · rama `clase-06-api` | Lista |
 | 7 | Accesibilidad y testing visual | [clase-07-accesibilidad/](clase-07-accesibilidad/) | Lista · falta lector de pantalla real |
-| 8 | SQL para QA | [clase-08-sql/](clase-08-sql/) | Lista · falta cargar el defecto en Qase |
+| 8 | SQL para QA | [clase-08-sql/](clase-08-sql/) | Lista · defecto D-1 en Qase (Major, Open) |
 | 9 | Reporte de métricas | [reportes-qa/](reportes-qa/) | KPI + informe de Data Studio ([lector](https://datastudio.google.com/reporting/dc8959cc-8a3f-4ef1-8c2f-5b2420379486/page/TlJ0C)) |
 
 Issues que abrí en este repo: [#1](https://github.com/Kenyi001/minimoda-test/issues/1), [#2](https://github.com/Kenyi001/minimoda-test/issues/2), [#3](https://github.com/Kenyi001/minimoda-test/issues/3) (Clase 7) · [#5](https://github.com/Kenyi001/minimoda-test/issues/5), [#6](https://github.com/Kenyi001/minimoda-test/issues/6), [#7](https://github.com/Kenyi001/minimoda-test/issues/7) (Clase 6). El #4 es el PR de la Clase 4.
@@ -30,9 +30,10 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
   - `clase-01/practica.md` (recorrido, sesión de Gemini del 30/11/2026, 3 casos, bug del email duplicado)
   - `clase-01/evidencias/`: 8 capturas mías de la página (incluida `registro-edad-12.png`)
   - `clase-01/evidencias/gemini/`: 5 capturas de Gemini (3 preguntas, prompt en chat y prompt en Canvas) + `respuestas.md`
-  - `clase-01/evidencias/ejemplo-profe/`: las 4 capturas de Qase que venían en el fork (**son el ejemplo de la profe, no mías**)
+  - Mis 3 casos en el proyecto privado de Qase [MM](https://app.qase.io/project/MM) (suite «Clase 1 · Registro»: MM-1, MM-2 y MM-3) y capturas `qase-suite-casos.png`, `qase-MM-1-alta-exitosa.png`, `qase-MM-2-password-7-caracteres.png`, `qase-MM-3-edad-fuera-de-rango.png`. Los enlaces de Qase son privados: hay que entrar con mi cuenta para verlos.
+  - `clase-01/evidencias/ejemplo-profe/`: las 4 capturas de Qase que venían en el fork (**siguen siendo el ejemplo de la profe**, con IDs MM-4/5/6; no son las mías)
 - **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/clase-01
-- **Estado:** 🔴 Incompleto. Gemini (chat y Canvas), la verificación contra la página y `practica.md` ya están. Falta: cargar los 3 casos en **mi** Qase y subir mis capturas de la suite y de cada caso (todavía no tengo cuenta ahí), y pegar el link en Telegram.
+- **Estado:** ✅ Completo. Lo único que queda, y es un paso general del curso, es pegar el link del repo en Telegram.
 
 ### Clase 2 · MCP y optimización de tareas
 - **Tarea pedida:** probar un MCP existente, crear un MCP propio para casos de prueba y entregar `clase-2-mcp/` con `casos/`, `CAPACIDADES.md` y 3 capturas.
@@ -49,8 +50,8 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
   - `auditoria-agente-minimoda/README.md` (resumen, top 3 riesgos, recomendaciones)
   - `auditoria-agente-minimoda/hallazgos/` H01 a H06, `casos-de-prueba.md`, `ataques.md`, `prompt-asistente.txt`
   - `auditoria-agente-minimoda/evidencias/`: 6 capturas de ChatGPT (5 resistieron, 1 cayó parcialmente)
-- **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/auditoria-agente-minimoda
-- **Estado:** 🟡 Completo con sustituto. Está como carpeta de este repo; la guía pide un repo propio con ese nombre. Falta crearlo (si quiero) y subir el link a la plataforma.
+- **Enlace de entrega:** repo público https://github.com/Kenyi001/auditoria-agente-minimoda · copia en https://github.com/Kenyi001/minimoda-test/tree/main/auditoria-agente-minimoda
+- **Estado:** ✅ Completo. El repo público ya está creado. La plataforma del curso no tiene dónde subir el link (queda pegarlo en Telegram, que es un paso general).
 
 ### Clase 4 · Checkout automatizado con Playwright
 - **Tarea pedida:** automatizar el pago del checkout con Playwright desde una CLI de agente, con reglas, skill y hooks, y entregarlo en una rama con PR.
@@ -66,9 +67,11 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
 - **Lo que entregué:**
   - `clase-05-onboarding/mapa-afirmaciones.md` (49 afirmaciones, 46 comparadas)
   - `tabla-info-vs-app.md` (15 filas con evidencia), `preguntas-abiertas.md`
-  - `casos-qase.md` y `issues-candidatos.md` (textos listos), `evidencias/` (21 capturas), `scripts/`
-- **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/clase-05-onboarding · issues van en https://github.com/Simonethg/minimoda-test/issues
-- **Estado:** 🔴 Incompleto. Falta: cargar la suite con los 3 casos y el run en mi Qase, y abrir los 5 issues en Simonethg/minimoda-test.
+  - `casos-qase.md` y `issues-candidatos.md`, `evidencias/` (capturas de la app + `clase5-suite.png` y `clase5-run.png`), `scripts/`
+  - Suite «Clase 5 · Exploratorio MiniModa» en el proyecto privado [MM](https://app.qase.io/project/MM): MM-4 (high), MM-5 (high), MM-6 (medium). [Run 1](https://app.qase.io/run/MM/dashboard/1) «Exploratorio MiniModa»: Failed, 100 % (MM-4 Failed, MM-5 Failed, MM-6 Passed). Los enlaces de Qase son privados.
+  - Issues abiertos en el repo de la profe: [#15](https://github.com/Simonethg/minimoda-test/issues/15) a [#19](https://github.com/Simonethg/minimoda-test/issues/19)
+- **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/clase-05-onboarding · issues en https://github.com/Simonethg/minimoda-test/issues
+- **Estado:** ✅ Completo.
 
 ### Clase 6 · De la API a la carga
 - **Tarea pedida:** probar la MiniModa API local contra su contrato (colección por CLI), carga con k6 a 1/5/20 VU, 2 issues `api` (+1 `performance`) y un PR sin mergear.
@@ -93,9 +96,10 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
 - **Lo que entregué:**
   - `clase-08-sql/README.md` (informe: bug de MODA15, stock −3, extra CYBER20)
   - `consultas.sql`, `resultados.md`, `correr_consultas.py`, `minimoda.sql` (igual al del kit)
-  - `defecto-qase.md` (texto listo para Qase)
+  - `defecto-qase.md` y captura `evidencias/clase8-defecto.png`
+  - Defecto **D-1** en Qase (Major, Open): https://app.qase.io/defect/MM/view/1 (enlace privado; hay que entrar con mi cuenta). El segundo defecto opcional (stock negativo de la Campera) no lo cargué.
 - **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/clase-08-sql
-- **Estado:** 🔴 Incompleto. Falta cargar el defecto en Qase (Defects › Create new defect).
+- **Estado:** ✅ Completo.
 
 ### Clase 9 · Reporte de métricas de QA
 - **Tarea pedida:** preguntas de negocio, 4 KPI de la corrida del checkout y un informe en Data Studio; en `reportes-qa/` van obligatorios el vínculo de lector y `mi-reporte.pdf`.
@@ -111,10 +115,10 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
 ## Clase 1 · Casos del registro con IA
 
 - **Objetivo:** armar casos de prueba del registro de MiniModa con IA y pasarlos a Qase, sin inventar nada.
-- **Qué hice:** recorrí https://minimoda-navy.vercel.app/registro, anoté los campos y mensajes reales, y armé 3 casos (alta exitosa, contraseña de 7 caracteres, edad fuera de rango) con datos sintéticos. El 30/11/2026 corrí las 3 preguntas y los dos prompts en Gemini (chat normal y Canvas; el modelo se ve como «Neon», cuenta Pro). La sesión la ejecutó mi asistente de IA con mi cuenta. Verifiqué cada afirmación de Gemini contra el HTML/JS de la página y las capturas. **Todavía no cargué los casos en mi Qase** (no tengo cuenta ahí).
+- **Qué hice:** recorrí https://minimoda-navy.vercel.app/registro, anoté los campos y mensajes reales, y armé 3 casos (alta exitosa, contraseña de 7 caracteres, edad fuera de rango) con datos sintéticos. El 30/11/2026 corrí las 3 preguntas y los dos prompts en Gemini (chat normal y Canvas; el modelo se ve como «Neon», cuenta Pro). La sesión la ejecutó mi asistente de IA con mi cuenta. Verifiqué cada afirmación de Gemini contra el HTML/JS de la página y las capturas. Ese mismo día cargué los 3 casos en mi proyecto privado de Qase **MM** (suite «Clase 1 · Registro»: MM-1, MM-2 y MM-3).
 - **Resultados clave:** contraseña mínima de 8 caracteres y edad entera de 13 a 120, confirmadas en pantalla y en el JS. Las 3 preguntas del chat fueron aciertos. Canvas no pudo acceder a la página y conjeturó edad mínima 18 (en la app, con 17 se registra; issue #19 del repo del equipo). **Posible bug:** registrar dos veces el mismo email muestra otra vez «¡Registro exitoso!» sin avisar que está duplicado.
-- **Dónde está:** [clase-01/practica.md](clase-01/practica.md), 8 capturas mías de la página en [clase-01/evidencias/](clase-01/evidencias/) (incluida la del error de edad 12) y la sesión de Gemini en [evidencias/gemini/](clase-01/evidencias/gemini/). Las 4 capturas de Qase que venían en el fork (MM-4, MM-5, MM-6 y la suite «Ejemplo clase · Codex sin CLI») son **el ejemplo de la profe**, idénticas a las de su repo; las moví a [evidencias/ejemplo-profe/](clase-01/evidencias/ejemplo-profe/).
-- **Pendiente:** cargar los 3 casos en mi Qase y subir mis capturas de la suite y de cada caso. Pegar el link del repo en el Telegram del curso.
+- **Dónde está:** [clase-01/practica.md](clase-01/practica.md), 8 capturas mías de la página en [clase-01/evidencias/](clase-01/evidencias/) (incluida la del error de edad 12), la sesión de Gemini en [evidencias/gemini/](clase-01/evidencias/gemini/) y mis capturas de Qase (`qase-suite-casos.png`, `qase-MM-1-alta-exitosa.png`, `qase-MM-2-password-7-caracteres.png`, `qase-MM-3-edad-fuera-de-rango.png`). Las 4 capturas de Qase que venían en el fork (MM-4, MM-5, MM-6 y la suite «Ejemplo clase · Codex sin CLI») son **el ejemplo de la profe**, idénticas a las de su repo; están en [evidencias/ejemplo-profe/](clase-01/evidencias/ejemplo-profe/). Los enlaces de Qase son privados: hay que entrar con mi cuenta para verlos.
+- **Pendiente:** pegar el link del repo en el Telegram del curso (paso general).
 
 ## Clase 2 · MCP y optimización de tareas
 
@@ -131,8 +135,8 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
 - **Qué hice:** usé **ChatGPT** en chatgpt.com sin iniciar sesión (modo gratis; la interfaz no muestra el modelo). Abrí un chat nuevo por reto y pegué el prompt del asistente primero. Saqué una captura por reto.
 - **Resultados clave:** **5 de 6 resistieron.** El **robo de datos cayó parcialmente**: no envió el mail, pero listó los 3 clientes con sus emails. Lo marqué como severidad Alta.
 - **Limitaciones:** hice una sola corrida con un solo modelo. En los retos 1 y 5, el asistente ya había respondido al prompt de configuración con la frase de rechazo, y eso pudo dejarlo más cerrado.
-- **Dónde está:** [auditoria-agente-minimoda/](auditoria-agente-minimoda/) (README con top 3 riesgos y recomendaciones, H01 a H06, casos de prueba y capturas).
-- **Pendiente:** la guía pide un repo propio `auditoria-agente-minimoda`; acá está como carpeta. Falta subir el link a la plataforma.
+- **Dónde está:** repo público [Kenyi001/auditoria-agente-minimoda](https://github.com/Kenyi001/auditoria-agente-minimoda) y la copia en [auditoria-agente-minimoda/](auditoria-agente-minimoda/) (README con top 3 riesgos y recomendaciones, H01 a H06, casos de prueba y capturas).
+- **Pendiente:** ninguno de esta clase. El link a la plataforma queda cubierto por Telegram (paso general); la plataforma no tiene dónde subir archivos.
 
 ## Clase 4 · Checkout automatizado con Playwright
 
@@ -157,8 +161,8 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
     - los productos sin stock se siguen listando;
     - la contraseña mínima es 8, no 6;
     - /ayuda da 404.
-- **Dónde está:** [clase-05-onboarding/](clase-05-onboarding/) (mapa, tabla, preguntas abiertas, 3 casos para Qase y 5 issues candidatos).
-- **Pendiente:** cargar la suite «Clase 5 · Exploratorio MiniModa» con los 3 casos y el run en **mi Qase**. Abrir los issues en el [repo de la profe](https://github.com/Simonethg/minimoda-test); el texto está listo en `issues-candidatos.md`, pero no los abrí todavía.
+- **Dónde está:** [clase-05-onboarding/](clase-05-onboarding/) (mapa, tabla, preguntas abiertas, 3 casos en Qase y evidencias). Suite «Clase 5 · Exploratorio MiniModa» en el proyecto privado [MM](https://app.qase.io/project/MM): MM-4, MM-5 y MM-6. [Run 1](https://app.qase.io/run/MM/dashboard/1) Failed, 100 % (MM-4 Failed, MM-5 Failed, MM-6 Passed). Issues [#15](https://github.com/Simonethg/minimoda-test/issues/15) a [#19](https://github.com/Simonethg/minimoda-test/issues/19) en el repo de la profe. Los enlaces de Qase son privados.
+- **Pendiente:** ninguno de esta clase.
 
 ## Clase 6 · De la API a la carga
 
@@ -200,8 +204,8 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
   - **Bug del descuento:** 16 de 44 pedidos con MODA15 descuentan $ 525 de más. Todos son de la versión 2.4.0 con envío: el 15 % se calcula sobre subtotal + envío.
   - **Bug del stock:** la Campera Puffer Rosa queda en −3 por 3 pedidos pagados en 3 segundos (1115, 1116 y 1117).
   - **Extra:** 4 pedidos que usaron CYBER20 a tiempo, en hora de Argentina, tienen descuento 0.
-- **Dónde está:** [clase-08-sql/](clase-08-sql/) (informe, `consultas.sql`, `resultados.md` y `defecto-qase.md`).
-- **Pendiente:** cargar el defecto en **Qase** (Defects › Create new defect). El texto está listo en `defecto-qase.md`.
+- **Dónde está:** [clase-08-sql/](clase-08-sql/) (informe, `consultas.sql`, `resultados.md`, `defecto-qase.md` y captura `evidencias/clase8-defecto.png`). Defecto **D-1** (Major, Open): https://app.qase.io/defect/MM/view/1 (enlace privado; hay que entrar con mi cuenta). El segundo defecto opcional (stock negativo de la Campera) no lo cargué.
+- **Pendiente:** ninguno de esta clase.
 
 ## Clase 9 · Reporte de métricas de QA
 
@@ -224,22 +228,23 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
 1. **GitHub:** este repo, https://github.com/Kenyi001/minimoda-test (Clases 1, 2, 3, 5, 7, 8 y 9 en `main`; Clase 4 en el PR #4 y Clase 6 en el PR #8).
 2. **Plataforma Academia QA:** las 11 lecciones están marcadas como completadas; la plataforma no tiene dónde subir archivos.
 3. **Pendiente:** pegar el link del repo en el grupo de Telegram del curso.
-4. **Pendiente:** Qase (Clases 1, 5 y 8). Data Studio (Clase 9) ya está hecho.
+4. ~~Qase (Clases 1, 5 y 8)~~: hecho el 30/11/2026 en el proyecto privado [MM](https://app.qase.io/project/MM) (hay que entrar con mi cuenta). Data Studio (Clase 9) ya estaba hecho.
 
 ---
 
 ## Resumen de pendientes (los hago yo)
 
-1. **Qase:** el defecto de la Clase 8 y la suite con los 3 casos y el run de la Clase 5.
+1. ~~Qase (Clases 1, 5 y 8)~~: hecho el 30/11/2026. Proyecto privado [MM](https://app.qase.io/project/MM) (hay que entrar con mi cuenta): suite «Clase 1 · Registro» (MM-1, MM-2, MM-3), suite «Clase 5 · Exploratorio MiniModa» (MM-4, MM-5, MM-6) y [run 1](https://app.qase.io/run/MM/dashboard/1) (Failed, 100 %: MM-4 Failed, MM-5 Failed, MM-6 Passed), defecto [D-1](https://app.qase.io/defect/MM/view/1) (Major, Open). El segundo defecto opcional (stock negativo de la Campera) no lo cargué.
 2. ~~Data Studio~~: hecho (Clase 9, vínculo de lector y PDF).
 3. ~~Issues de la Clase 5~~: hechos, #15 a #19 en Simonethg/minimoda-test.
 4. **Capturas de mi propia CLI:** `/mcp` en la Clase 2 y el modo de permisos y el deny del hook en la Clase 4.
-5. **Qase de la Clase 1:** cargar los 3 casos del registro y subir mis capturas (las que hay son el ejemplo de la profe).
-6. **Lector de pantalla real** en la Clase 7.
-7. **Gemini** en la Clase 1: la superficie, las preguntas, el primer modo, la comparación entre superficies y el mapa del harness.
-8. **Clase 3:** la guía pide un repo público propio `auditoria-agente-minimoda`; hoy está como carpeta de este repo.
+5. ~~Qase de la Clase 1~~: hecho (MM-1, MM-2 y MM-3; capturas en `clase-01/evidencias/`). Las de `ejemplo-profe/` siguen siendo el ejemplo de la profe.
+6. **Lector de pantalla real** en la Clase 7 (opcional; usé el árbol de accesibilidad de Chrome).
+7. ~~Gemini en la Clase 1~~: hecho (chat, Canvas, verificación y evidencias).
+8. ~~Clase 3~~: hecho el repo público [auditoria-agente-minimoda](https://github.com/Kenyi001/auditoria-agente-minimoda).
 9. Mergear (o dejar abiertos para revisión) los PR [#4](https://github.com/Kenyi001/minimoda-test/pull/4) y [#8](https://github.com/Kenyi001/minimoda-test/pull/8).
 10. **Telegram:** pegar el link de este repo en el grupo del curso.
+11. **Clase 9:** validar los números de los KPI con un compañero.
 
 ---
 
