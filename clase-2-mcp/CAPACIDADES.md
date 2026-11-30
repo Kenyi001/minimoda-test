@@ -48,4 +48,4 @@ codex mcp add casos-de-prueba -- node "$(pwd)/server.mjs"
 # después, dentro de codex: /mcp  → tiene que listar crear_caso_prueba y listar_casos
 ```
 En Claude Code es igual: `claude mcp add casos-de-prueba -- node "$(pwd)/server.mjs"` y después `/mcp` dentro de `claude`.
-Guardá la captura como `evidencia/07-mcp-mi-cli.png`.
+Guardá la captura como `evidencia/08-mcp-mi-cli.png`.
