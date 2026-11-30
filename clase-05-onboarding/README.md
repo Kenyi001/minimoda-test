@@ -6,7 +6,7 @@ La guía pide `clase-05/…`; acá está en `clase-05-onboarding/` con los mismo
 
 | Entregable | Archivo | Estado |
 |---|---|---|
-| Mapa de afirmaciones | [mapa-afirmaciones.md](mapa-afirmaciones.md) | Listo (36 afirmaciones de 5 archivos) |
+| Mapa de afirmaciones | [mapa-afirmaciones.md](mapa-afirmaciones.md) | Listo (49 afirmaciones de 5 archivos; 46 comparadas con la app) |
 | Tabla info vs. app | [tabla-info-vs-app.md](tabla-info-vs-app.md) | Listo (15 filas, cada una probada en la app) |
 | Preguntas abiertas | [preguntas-abiertas.md](preguntas-abiertas.md) | Listo |
 | 3 casos en Qase + run | [casos-qase.md](casos-qase.md) | Texto listo · **PENDIENTE cargarlos en Qase** (cuenta de Dax) |
