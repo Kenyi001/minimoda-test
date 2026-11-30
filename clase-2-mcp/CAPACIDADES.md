@@ -4,7 +4,7 @@
 
 ## 1. Agente y entorno
 - Agente usado: **Grok Bot** (asistente de IA) trabajando en una máquina Linux con Node 24. **No** se usó una sesión de Codex / Claude Code / Cursor (requiere la cuenta de Dax): PENDIENTE conectar el MCP desde tu propio agente (ver punto 7).
-- MCP probado (uno que ya existe): **PENDIENTE**. La navegación de la tienda se hizo con **Playwright (librería)**, no con Playwright MCP ni Chrome DevTools MCP.
+- MCP probado (uno que ya existe): **Playwright MCP** (`@playwright/mcp`, v1.66.0-alpha), conectado por stdio con el cliente del SDK (`mcp-casos-de-prueba/cliente-playwright-mcp.mjs`): expone 25 tools; `browser_navigate` abrió /tienda y `browser_snapshot` devolvió «12 productos», el Gorrito con «Stock: 25» y los botones «Sin stock» deshabilitados. Salida: `evidencia/05-playwright-mcp-salida.txt`. Las capturas 01 y 02 y la verificación de los casos se hicieron con **Playwright (librería)**.
 - MCP propio creado: **`casos-de-prueba`** (`mcp-casos-de-prueba/server.mjs`, Node + `@modelcontextprotocol/sdk` 1.32.2, transporte stdio). Expone 2 tools:
   - `crear_caso_prueba` (titulo, tipo, prioridad, precondiciones, pasos[], resultado_esperado, evidencia, sobrescribir) → guarda `casos/<titulo-en-slug>.md`.
   - `listar_casos` → lista los `.md` de `casos/`.
@@ -16,7 +16,7 @@ MCP (Model Context Protocol) es un estándar para conectar un agente de IA con h
 | Capacidad | ¿Funcionó? | Evidencia |
 |---|---|---|
 | Navegar a /tienda y leer productos | Sí, con Playwright (no MCP). Se leyó la tarjeta "Gorrito de Lana Osito · $ 5.600 · Stock: 25". | `evidencia/01-tienda.png`, `evidencia/capturar-tienda-carrito.salida.txt` |
-| Aplicar filtros (edad) | Sí, con Playwright: "Bebé (0-2)" → "3 productos". Filtro de precio máx.: PENDIENTE. | `evidencia/verificar-casos-tienda.salida.txt` |
+| Aplicar filtros (edad) | Sí, con Playwright: "Bebé (0-2)" → "3 productos". Precio máx. $ 24.500 → 11 productos (incluye la Campera de $ 24.500 final); $ 24.000 → 10. | `evidencia/verificar-casos-tienda.salida.txt`, `evidencia/verificar-precio-maximo.salida.txt`, `evidencia/04-precio-maximo-24500.png` |
 | Agregar al carrito y leer /carrito | Sí, con Playwright: "Carrito, 1 producto", 1 Gorrito $ 5.600, Total $ 5.600. | `evidencia/02-carrito.png` |
 | Generar casos en casos/ con un MCP | Sí: el cliente MCP llamó a `crear_caso_prueba` y se creó `casos/agregar-un-producto-con-stock-al-carrito.md`; `listar_casos` devolvió 6 casos. | `evidencia/03-mcp.png`, `evidencia/03-mcp-salida.txt` |
 
@@ -31,12 +31,12 @@ MCP (Model Context Protocol) es un estándar para conectar un agente de IA con h
 ## 5. Optimización de tareas (tokens/tiempo)
 - En un solo paso: la herramienta `crear_caso_prueba` recibe el caso ya estructurado (título, pasos, esperado), así el agente no tiene que generar el formato Markdown cada vez y no gasta tokens repitiendo la plantilla.
 - En pasos: primero observar la tienda (captura + texto), después crear el caso con lo observado y al final listar para comprobar.
-- Regla para que no invente: "si no lo ves en la página, escribí A VERIFICAR" (aplicada en MM-C2-04 y en el punto 4).
+- Regla para que no invente: "si no lo ves en la página, escribí A VERIFICAR" (aplicada en MM-C2-04 hasta verificarlo, y en el punto 4).
 
 ## 6. Casos generados
 Carpeta `casos/`:
 - `agregar-un-producto-con-stock-al-carrito.md` → **generado por el MCP propio**.
-- `MM-C2-01` a `MM-C2-05` → escritos antes; 01, 02, 03 y 05 confirmados contra https://minimoda-navy.vercel.app/tienda el 30/11/2026; 04 sigue PENDIENTE.
+- `MM-C2-01` a `MM-C2-05` → escritos antes; 01 a 05 confirmados contra https://minimoda-navy.vercel.app/tienda el 30/11/2026 (04 con `evidencia/verificar-precio-maximo.cjs`).
 
 ## 7. Cómo conectarlo a tu agente (PENDIENTE, lo hace Dax)
 ```bash

@@ -1,0 +1,5 @@
+Slider: {"label":"Precio máx. $ 30.000","min":"5000","max":"30000","step":"500","value":"30000"}
+Tarjeta: Destacado | Pre-teen (9-12) | Campera Rompeviento Deportiva | Color: Rojo · Talla: 10 | $ 30.600 20% menos | $ 24.500 | 3 cuotas sin interés de $ 8.167 | Stock: 6 | Agregar al carrito
+Precio máx. 30000: contador «12 productos» · Campera Rompeviento ($ 24.500 final, $ 30.600 original) visible: true
+Precio máx. 24500: contador «11 productos» · Campera Rompeviento ($ 24.500 final, $ 30.600 original) visible: true
+Precio máx. 24000: contador «10 productos» · Campera Rompeviento ($ 24.500 final, $ 30.600 original) visible: false

@@ -1,0 +1,19 @@
+Conectado al servidor MCP: Playwright v1.66.0-alpha-2026-11-18 (stdio)
+Tools disponibles (25): browser_close, browser_resize, browser_console_messages, browser_handle_dialog, browser_emulate_media, browser_evaluate, browser_file_upload, browser_drop, browser_find, browser_fill_form, browser_press_key, browser_type, browser_navigate, browser_navigate_back, browser_network_requests, browser_network_request, browser_run_code_unsafe, browser_take_screenshot, browser_snapshot, browser_click, browser_drag, browser_hover, browser_select_option, browser_tabs, browser_wait_for
+
+> browser_navigate https://minimoda-navy.vercel.app/tienda
+- Page URL: https://minimoda-navy.vercel.app/tienda
+- Page Title: Tienda — MiniModa
+
+> browser_snapshot
+Snapshot: 344 líneas. Extracto (contador, Gorrito y botones sin stock):
+- link "Carrito, 0 productos" [ref=e20] [cursor=pointer]:
+- paragraph [ref=e70]: 12 productos
+- generic [ref=e102]: Sin stock
+- button "Sin stock" [disabled] [ref=e103]
+- img "Gorrito de Lana Osito" [ref=e107]
+- link "Gorrito de Lana Osito" [ref=e111] [cursor=pointer]:
+- generic [ref=e117]: "Stock: 25"
+- generic [ref=e164]: Sin stock
+- button "Sin stock" [disabled] [ref=e165]
+- generic [ref=e243]: Sin stock
