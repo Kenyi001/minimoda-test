@@ -1,28 +1,48 @@
 # CAPACIDADES.md (Clase 2 · Conexión con MCP y optimización de tareas)
-> Completar con TU experiencia real. Todo lo marcado ___ lo llenás vos.
+
+> Todo lo que dice "confirmado" se corrió de verdad el 30/11/2026. Lo que no se pudo hacer queda marcado **PENDIENTE** y explicado.
 
 ## 1. Agente y entorno
-- Agente usado (Claude Code / Codex / Cursor / Gemini): ___
-- MCP probado (uno que ya existe, p. ej. Playwright MCP o Chrome DevTools MCP): ___
-- MCP propio creado en clase: ___nombre y qué herramienta expone___
+- Agente usado: **Grok Bot** (asistente de IA) trabajando en una máquina Linux con Node 24. **No** se usó una sesión de Codex / Claude Code / Cursor (requiere la cuenta de Dax): PENDIENTE conectar el MCP desde tu propio agente (ver punto 7).
+- MCP probado (uno que ya existe): **PENDIENTE**. La navegación de la tienda se hizo con **Playwright (librería)**, no con Playwright MCP ni Chrome DevTools MCP.
+- MCP propio creado: **`casos-de-prueba`** (`mcp-casos-de-prueba/server.mjs`, Node + `@modelcontextprotocol/sdk` 1.32.2, transporte stdio). Expone 2 tools:
+  - `crear_caso_prueba` (titulo, tipo, prioridad, precondiciones, pasos[], resultado_esperado, evidencia, sobrescribir) → guarda `casos/<titulo-en-slug>.md`.
+  - `listar_casos` → lista los `.md` de `casos/`.
 
 ## 2. Qué es MCP (en mis palabras)
-MCP (Model Context Protocol) es un estándar para conectar un agente de IA con herramientas y datos externos. El agente es el cliente y el servidor MCP expone "tools" (acciones), "resources" (datos) y "prompts". Así el agente puede, por ejemplo, abrir un navegador, leer la página de MiniModa y ejecutar pasos, en lugar de que yo copie y pegue.
+MCP (Model Context Protocol) es un estándar para conectar un agente de IA con herramientas y datos externos. El agente es el cliente y el servidor MCP expone "tools" (acciones), "resources" (datos) y "prompts". Así el agente puede, por ejemplo, abrir un navegador, leer la página de MiniModa o guardar un caso de prueba en el repo, en lugar de que yo copie y pegue.
 
-## 3. Qué pudo hacer el agente con MCP
+## 3. Qué se pudo hacer
 | Capacidad | ¿Funcionó? | Evidencia |
 |---|---|---|
-| Navegar a /tienda y leer productos | ___ | captura 1 |
-| Aplicar filtros (edad, color, precio) | ___ | ___ |
-| Agregar al carrito y leer /carrito | ___ | captura 2 |
-| Generar casos en casos/ a partir de lo observado | ___ | captura 3 |
+| Navegar a /tienda y leer productos | Sí, con Playwright (no MCP). Se leyó la tarjeta "Gorrito de Lana Osito · $ 5.600 · Stock: 25". | `evidencia/01-tienda.png`, `evidencia/capturar-tienda-carrito.salida.txt` |
+| Aplicar filtros (edad) | Sí, con Playwright: "Bebé (0-2)" → "3 productos". Filtro de precio máx.: PENDIENTE. | `evidencia/verificar-casos-tienda.salida.txt` |
+| Agregar al carrito y leer /carrito | Sí, con Playwright: "Carrito, 1 producto", 1 Gorrito $ 5.600, Total $ 5.600. | `evidencia/02-carrito.png` |
+| Generar casos en casos/ con un MCP | Sí: el cliente MCP llamó a `crear_caso_prueba` y se creó `casos/agregar-un-producto-con-stock-al-carrito.md`; `listar_casos` devolvió 6 casos. | `evidencia/03-mcp.png`, `evidencia/03-mcp-salida.txt` |
+
+> Sobre `03-mcp.png`: es la salida real de un **cliente MCP** (script `mcp-casos-de-prueba/cliente-prueba.mjs` con el SDK oficial) renderizada como terminal. **No** es la pantalla `/mcp` de Codex.
 
 ## 4. Límites / errores observados
-- ___ (ej. inventó un texto de mensaje, no vio contenido cargado por JS, pidió permisos)
+- Si se abre `/carrito` con una carga completa de la página (escribir la URL), el producto agregado **no aparece**: el carrito solo se vio al navegar con el ícono del carrito. Puede que el carrito no persista al recargar. **A VERIFICAR** a mano (¿bug o diseño de la demo?).
+- Algunas fotos de producto tardan en cargar (en la captura 01 hay tarjetas sin imagen).
+- En la página hay dos elementos con nombre "Edad" (la navegación "Edades" y el select): un locator `getByLabel('Edad')` falla por ambigüedad; hubo que usar `getByRole('combobox', { name: 'Edad', exact: true })`.
+- El MCP propio no valida que el contenido sea verdadero: guarda lo que el agente le pase. Por eso el resultado esperado se escribió con lo observado en pantalla y lo dudoso va como "A VERIFICAR".
 
 ## 5. Optimización de tareas (tokens/tiempo)
-- Qué le pedí en un solo prompt vs. en pasos: ___
-- Reglas o skill que usé para que no invente ("si no lo ves, marcá A VERIFICAR"): ___
+- En un solo paso: la herramienta `crear_caso_prueba` recibe el caso ya estructurado (título, pasos, esperado), así el agente no tiene que generar el formato Markdown cada vez y no gasta tokens repitiendo la plantilla.
+- En pasos: primero observar la tienda (captura + texto), después crear el caso con lo observado y al final listar para comprobar.
+- Regla para que no invente: "si no lo ves en la página, escribí A VERIFICAR" (aplicada en MM-C2-04 y en el punto 4).
 
 ## 6. Casos generados
-Ver carpeta `casos/` (MM-C2-01 a MM-C2-05), revisados contra https://minimoda-navy.vercel.app/tienda.
+Carpeta `casos/`:
+- `agregar-un-producto-con-stock-al-carrito.md` → **generado por el MCP propio**.
+- `MM-C2-01` a `MM-C2-05` → escritos antes; 01, 02, 03 y 05 confirmados contra https://minimoda-navy.vercel.app/tienda el 30/11/2026; 04 sigue PENDIENTE.
+
+## 7. Cómo conectarlo a tu agente (PENDIENTE, lo hace Dax)
+```bash
+cd clase-2-mcp/mcp-casos-de-prueba && npm install
+# Codex CLI
+codex mcp add casos-de-prueba -- node "$(pwd)/server.mjs"
+# después, dentro de codex: /mcp  → tiene que listar crear_caso_prueba y listar_casos
+```
+Si querés la captura "oficial" de `/mcp`, reemplazá `evidencia/03-mcp.png` por la tuya.

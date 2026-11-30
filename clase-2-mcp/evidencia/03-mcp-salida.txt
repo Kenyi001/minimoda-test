@@ -1,0 +1,19 @@
+Conectado al servidor MCP: casos-de-prueba v1.0.0 (stdio)
+
+Tools disponibles (2):
+  • crear_caso_prueba — Crea un caso de prueba en Markdown dentro de casos/. El nombre del archivo sale del título.
+      parámetros: titulo, tipo, prioridad, precondiciones, pasos, resultado_esperado, evidencia, sobrescribir
+  • listar_casos — Lista los archivos .md de la carpeta casos/.
+      parámetros: (ninguno)
+
+> crear_caso_prueba
+  Caso guardado en casos/agregar-un-producto-con-stock-al-carrito.md
+
+> listar_casos
+  6 caso(s):
+  - casos/MM-C2-01-filtro-edad.md
+  - casos/MM-C2-02-sin-stock.md
+  - casos/MM-C2-03-precio-descuento.md
+  - casos/MM-C2-04-precio-maximo.md
+  - casos/MM-C2-05-agregar-carrito.md
+  - casos/agregar-un-producto-con-stock-al-carrito.md

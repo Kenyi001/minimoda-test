@@ -1,9 +1,9 @@
-# Capturas clase-2 (faltan)
+# Capturas clase-2
 
-Subí acá estas 3 imágenes (sin datos reales, claves ni tokens):
+Las capturas están ahora en [`../evidencia/`](../evidencia/):
 
-1. `1-mcp-conectado.png` — el agente con el MCP conectado (lista de tools)
-2. `2-agente-navegando.png` — el agente ejecutando un caso en MiniModa (tienda/carrito)
-3. `3-casos-generados.png` — los casos o tu MCP propio funcionando
+1. `01-tienda.png`: tienda con "Gorrito de Lana Osito" (Stock: 25).
+2. `02-carrito.png`: carrito con 1 Gorrito, total $ 5.600.
+3. `03-mcp.png`: salida del cliente MCP con las tools del servidor `casos-de-prueba`.
 
-Cuando estén, avisame y las dejo commiteadas / te armo el mensaje para Telegram.
+Ver `../CAPACIDADES.md` para lo que sigue PENDIENTE.

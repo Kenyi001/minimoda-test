@@ -1,0 +1,6 @@
+Inicial: 12 productos
+MM-C2-01 contador con Bebé (0-2): 3 productos
+MM-C2-01 nombres: Body Manga Larga Estrellitas / Enterito de Algodón Nubes / Gorrito de Lana Osito
+MM-C2-02 tarjeta: Bebé (0-2) | Enterito de Algodón Nubes | Color: Rosa · Talla: 12M | $ 12.000 | 3 cuotas sin interés de $ 4.000 | Sin stock | Sin stock
+MM-C2-02 botón: Sin stock · deshabilitado: true
+MM-C2-03 tarjeta: Destacado | Niño (3-8) | Remera Dino Aventurero | Color: Verde · Talla: 4 | $ 12.300 20% menos | $ 9.800 | 3 cuotas sin interés de $ 3.267 | Stock: 18 | Agregar al carrito
