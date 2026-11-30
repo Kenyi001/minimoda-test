@@ -8,7 +8,7 @@ Soy Dax Tellez (Kenyi001). Este es mi repo de práctica del curso **TestingAI** 
 
 | Clase | Tema | Carpeta / PR | Estado |
 |---|---|---|---|
-| 1 | Casos del registro con IA | [clase-01/](clase-01/) | 3 casos y 8 capturas listos · falta la parte de Gemini y cargar los casos en mi Qase |
+| 1 | Casos del registro con IA | [clase-01/](clase-01/) | Gemini (chat y Canvas) hecho · 3 casos y capturas de la página listos · falta cargarlos en mi Qase |
 | 2 | MCP y optimización de tareas | [clase-2-mcp/](clase-2-mcp/) | MCP propio y Playwright MCP probados · falta conectarlo desde mi CLI (`/mcp`) |
 | 3 | Seguridad de agentes de IA | [auditoria-agente-minimoda/](auditoria-agente-minimoda/) | Lista · la guía pide un repo propio con ese nombre |
 | 4 | Checkout automatizado con Playwright | [PR #4](https://github.com/Kenyi001/minimoda-test/pull/4) · rama `practica/clase4-checkout` | Lista · faltan capturas de mi CLI |
@@ -27,11 +27,12 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
 ### Clase 1 · Casos del registro con IA
 - **Tarea pedida:** armar casos del registro de MiniModa con Gemini (3 preguntas, dos superficies, mapa del harness), cargar 3 casos en Qase con capturas y entregar `clase-01/practica.md` + link en Telegram.
 - **Lo que entregué:**
-  - `clase-01/practica.md` (recorrido, 3 casos, bug del email duplicado)
+  - `clase-01/practica.md` (recorrido, sesión de Gemini del 30/11/2026, 3 casos, bug del email duplicado)
   - `clase-01/evidencias/`: 8 capturas mías de la página (incluida `registro-edad-12.png`)
+  - `clase-01/evidencias/gemini/`: 5 capturas de Gemini (3 preguntas, prompt en chat y prompt en Canvas) + `respuestas.md`
   - `clase-01/evidencias/ejemplo-profe/`: las 4 capturas de Qase que venían en el fork (**son el ejemplo de la profe, no mías**)
 - **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/clase-01
-- **Estado:** 🔴 Incompleto. Falta: superficie y por qué, 3 preguntas a Gemini (acierto y error), primer modo, comparación de 3 líneas, mapa del harness, cargar los 3 casos en **mi** Qase y subir mis capturas, y pegar el link en Telegram.
+- **Estado:** 🔴 Incompleto. Gemini (chat y Canvas), la verificación contra la página y `practica.md` ya están. Falta: cargar los 3 casos en **mi** Qase y subir mis capturas de la suite y de cada caso (todavía no tengo cuenta ahí), y pegar el link en Telegram.
 
 ### Clase 2 · MCP y optimización de tareas
 - **Tarea pedida:** probar un MCP existente, crear un MCP propio para casos de prueba y entregar `clase-2-mcp/` con `casos/`, `CAPACIDADES.md` y 3 capturas.
@@ -109,10 +110,10 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
 ## Clase 1 · Casos del registro con IA
 
 - **Objetivo:** armar casos de prueba del registro de MiniModa con IA y pasarlos a Qase, sin inventar nada.
-- **Qué hice:** recorrí https://minimoda-navy.vercel.app/registro, anoté los campos y mensajes reales, y armé 3 casos (alta exitosa, contraseña de 7 caracteres, edad fuera de rango) con datos sintéticos. **Todavía no los cargué en mi Qase.**
-- **Resultados clave:** contraseña mínima de 8 caracteres y edad entera de 13 a 120, confirmadas en pantalla. **Posible bug:** registrar dos veces el mismo email muestra otra vez «¡Registro exitoso!» sin avisar que está duplicado.
-- **Dónde está:** [clase-01/practica.md](clase-01/practica.md) y 8 capturas mías de la página en [clase-01/evidencias/](clase-01/evidencias/) (incluida la del error de edad 12). Las 4 capturas de Qase que venían en el fork (MM-4, MM-5, MM-6 y la suite «Ejemplo clase · Codex sin CLI») son **el ejemplo de la profe**, idénticas a las de su repo; las moví a [evidencias/ejemplo-profe/](clase-01/evidencias/ejemplo-profe/).
-- **Pendiente:** elegir la superficie, las 3 preguntas a Gemini, el primer modo, la comparación entre dos superficies y el mapa del harness (salen de mi propia sesión de Gemini). Cargar los 3 casos en mi Qase y subir mis capturas de la suite y de cada caso.
+- **Qué hice:** recorrí https://minimoda-navy.vercel.app/registro, anoté los campos y mensajes reales, y armé 3 casos (alta exitosa, contraseña de 7 caracteres, edad fuera de rango) con datos sintéticos. El 30/11/2026 corrí las 3 preguntas y los dos prompts en Gemini (chat normal y Canvas; el modelo se ve como «Neon», cuenta Pro). La sesión la ejecutó mi asistente de IA con mi cuenta. Verifiqué cada afirmación de Gemini contra el HTML/JS de la página y las capturas. **Todavía no cargué los casos en mi Qase** (no tengo cuenta ahí).
+- **Resultados clave:** contraseña mínima de 8 caracteres y edad entera de 13 a 120, confirmadas en pantalla y en el JS. Las 3 preguntas del chat fueron aciertos. Canvas no pudo acceder a la página y conjeturó edad mínima 18 (en la app, con 17 se registra; issue #19 del repo del equipo). **Posible bug:** registrar dos veces el mismo email muestra otra vez «¡Registro exitoso!» sin avisar que está duplicado.
+- **Dónde está:** [clase-01/practica.md](clase-01/practica.md), 8 capturas mías de la página en [clase-01/evidencias/](clase-01/evidencias/) (incluida la del error de edad 12) y la sesión de Gemini en [evidencias/gemini/](clase-01/evidencias/gemini/). Las 4 capturas de Qase que venían en el fork (MM-4, MM-5, MM-6 y la suite «Ejemplo clase · Codex sin CLI») son **el ejemplo de la profe**, idénticas a las de su repo; las moví a [evidencias/ejemplo-profe/](clase-01/evidencias/ejemplo-profe/).
+- **Pendiente:** cargar los 3 casos en mi Qase y subir mis capturas de la suite y de cada caso. Pegar el link del repo en el Telegram del curso.
 
 ## Clase 2 · MCP y optimización de tareas
 
