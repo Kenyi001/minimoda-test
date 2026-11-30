@@ -1,7 +1,8 @@
 # Reporte de métricas de QA · Checkout MiniModa · Clase 9
 
-- [Ver interactivo](VINCULO_DE_LECTOR) — **PENDIENTE:** el informe de Data Studio lo tiene que crear Dax con su cuenta de Google y pegar acá el vínculo de **lector**.
-- [Ver PDF](mi-reporte.pdf) — **PENDIENTE:** en Data Studio, Archivo › Descargar › PDF, y subirlo como `reportes-qa/mi-reporte.pdf`.
+- [Ver interactivo](https://datastudio.google.com/reporting/dc8959cc-8a3f-4ef1-8c2f-5b2420379486/page/TlJ0C) (vínculo de lector)
+- [Ver PDF](mi-reporte.pdf)
+- Captura: [captura-informe.png](captura-informe.png)
 
 Datos: `resultados-largo.csv` (16 casos × 2 corridas, sin filas de totales) y `defectos.csv` (6 defectos), los CSV de ejemplo del kit de la clase 9. Sin datos personales.
 
@@ -22,8 +23,6 @@ Los KPI de abajo los calculé con `python3 calcular_kpis.py` (salida en `kpi-cal
 
 Conclusión y acción: el checkout no está listo para el go. El camino crítico está cubierto al 100 % (6/6), pero solo aprobado al 66,7 % (4/6): fallan en las dos corridas CC-02 (cupón válido) y CC-05 (confirmar el pedido), y cada uno tiene una alta abierta (DEF-01 y DEF-02). El 81,25 % de pase no se movió entre corridas, así que no hubo mejora. Además la inestabilidad es 12,5 %: OT-10 (stock insuficiente) pasó a fallar, ligado a DEF-03, y OT-16 (checkout como invitada) cambió sin defecto asociado. Lo próximo es corregir DEF-01 y DEF-02 y volver a correr el camino crítico completo, y revisar OT-16 antes de confiar en su verde.
 
-## Pendiente de Data Studio (Dax)
+## Informe en Data Studio
 
-1. Hacer una copia de la hoja modelo o importar los dos CSV a Google Sheets.
-2. Crear el informe en https://datastudio.google.com/ con: título, 4 cuadros de evaluación, un gráfico de defectos abiertos por severidad, una tabla de la corrida 2, un control (corrida o severidad) y el párrafo de conclusión de arriba.
-3. Guardar, compartir con vínculo de **lector**, descargar el PDF como `mi-reporte.pdf` y reemplazar `VINCULO_DE_LECTOR` arriba.
+Creado el 30/11/2026 con la cuenta de Google de Dax (lo armó su asistente de IA): título en inglés, 5 cuadros de evaluación (tasa de pase, cobertura y aprobación del camino crítico, defectos abiertos, inestabilidad), gráfico de defectos abiertos por severidad, tabla de la corrida con control de `corrida` y la conclusión de arriba. Datos en una hoja de Google Sheets con los tres CSV.

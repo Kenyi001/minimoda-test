@@ -16,7 +16,7 @@ Soy Dax Tellez (Kenyi001). Este es mi repo de práctica del curso **TestingAI** 
 | 6 | API y carga (Bruno + k6) | [PR #8](https://github.com/Kenyi001/minimoda-test/pull/8) · rama `clase-06-api` | Lista |
 | 7 | Accesibilidad y testing visual | [clase-07-accesibilidad/](clase-07-accesibilidad/) | Lista · falta lector de pantalla real |
 | 8 | SQL para QA | [clase-08-sql/](clase-08-sql/) | Lista · falta cargar el defecto en Qase |
-| 9 | Reporte de métricas | [reportes-qa/](reportes-qa/) | KPI listos · falta el informe de Data Studio |
+| 9 | Reporte de métricas | [reportes-qa/](reportes-qa/) | KPI + informe de Data Studio ([lector](https://datastudio.google.com/reporting/dc8959cc-8a3f-4ef1-8c2f-5b2420379486/page/TlJ0C)) |
 
 Issues que abrí en este repo: [#1](https://github.com/Kenyi001/minimoda-test/issues/1), [#2](https://github.com/Kenyi001/minimoda-test/issues/2), [#3](https://github.com/Kenyi001/minimoda-test/issues/3) (Clase 7) · [#5](https://github.com/Kenyi001/minimoda-test/issues/5), [#6](https://github.com/Kenyi001/minimoda-test/issues/6), [#7](https://github.com/Kenyi001/minimoda-test/issues/7) (Clase 6). El #4 es el PR de la Clase 4.
 
@@ -103,7 +103,8 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
   - `reportes-qa/README.md` (tabla de KPI y conclusión: no está listo para el go)
   - `preguntas-negocio.md`, `calcular_kpis.py`, `kpi-calculados.csv`, CSV del kit
 - **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/reportes-qa
-- **Estado:** 🔴 Incompleto. Falta: crear el informe en Data Studio, pegar el vínculo de lector (hoy dice `VINCULO_DE_LECTOR`), subir `mi-reporte.pdf` y validar los números con un compañero.
+  - Informe en Data Studio: [vínculo de lector](https://datastudio.google.com/reporting/dc8959cc-8a3f-4ef1-8c2f-5b2420379486/page/TlJ0C), [`mi-reporte.pdf`](reportes-qa/mi-reporte.pdf) y [captura](reportes-qa/captura-informe.png)
+- **Estado:** 🟡 Casi completo. Solo falta validar los números con un compañero.
 
 ---
 
@@ -213,7 +214,8 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
   - Inestabilidad de **12,5 %** (2/16).
   - Mi conclusión: no está listo para el go. Hay que cerrar DEF-01 y DEF-02 y volver a correr el camino crítico.
 - **Dónde está:** [reportes-qa/](reportes-qa/) (Reporte de métricas de QA en Data Studio: README, preguntas de negocio, CSV y script).
-- **Pendiente:** crear el informe en **Data Studio** con mi cuenta de Google, compartirlo con vínculo de lector, descargar `mi-reporte.pdf` y validar los números con un compañero.
+- **Informe:** [Data Studio, vínculo de lector](https://datastudio.google.com/reporting/dc8959cc-8a3f-4ef1-8c2f-5b2420379486/page/TlJ0C) y [mi-reporte.pdf](reportes-qa/mi-reporte.pdf).
+- **Pendiente:** validar los números con un compañero.
 
 ---
 
@@ -222,15 +224,15 @@ Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta a
 1. **GitHub:** este repo, https://github.com/Kenyi001/minimoda-test (Clases 1, 2, 3, 5, 7, 8 y 9 en `main`; Clase 4 en el PR #4 y Clase 6 en el PR #8).
 2. **Plataforma Academia QA:** las 11 lecciones están marcadas como completadas; la plataforma no tiene dónde subir archivos.
 3. **Pendiente:** pegar el link del repo en el grupo de Telegram del curso.
-4. **Pendiente:** Qase (Clases 1, 5 y 8) y Data Studio (Clase 9), con mis cuentas.
+4. **Pendiente:** Qase (Clases 1, 5 y 8). Data Studio (Clase 9) ya está hecho.
 
 ---
 
 ## Resumen de pendientes (los hago yo)
 
 1. **Qase:** el defecto de la Clase 8 y la suite con los 3 casos y el run de la Clase 5.
-2. **Data Studio:** el informe de la Clase 9, con su vínculo de lector y el PDF.
-3. **Issues de la Clase 5** en el repo de la profe, Simonethg/minimoda-test.
+2. ~~Data Studio~~: hecho (Clase 9, vínculo de lector y PDF).
+3. ~~Issues de la Clase 5~~: hechos, #15 a #19 en Simonethg/minimoda-test.
 4. **Capturas de mi propia CLI:** `/mcp` en la Clase 2 y el modo de permisos y el deny del hook en la Clase 4.
 5. **Qase de la Clase 1:** cargar los 3 casos del registro y subir mis capturas (las que hay son el ejemplo de la profe).
 6. **Lector de pantalla real** en la Clase 7.
