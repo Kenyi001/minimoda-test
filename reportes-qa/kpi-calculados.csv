@@ -1,0 +1,10 @@
+kpi,numerador,denominador,valor
+Tasa de pase (corrida 2),13,16,81.2%
+Tasa de pase (corrida 1),13,16,81.2%
+Cobertura del camino crítico,6,6,100.0%
+Aprobación del camino crítico,4,6,66.7%
+Inestabilidad,2,16,12.5%
+Defectos abiertos alta,2,,2
+Defectos abiertos media,2,,2
+Defectos abiertos baja,1,,1
+Defectos abiertos (total),5,6,5
