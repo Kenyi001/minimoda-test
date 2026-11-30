@@ -1,12 +1,150 @@
-# minimoda-test
+# minimoda-test · Mis prácticas de TestingAI (AcademiaQA 2026)
 
-Repo de práctica de testing para **MiniModa**, una tienda online ficticia de ropa para chicos.
+Soy Dax Tellez (Kenyi001). Este es mi repo de práctica del curso **TestingAI** de AcademiaQA. Acá está lo que hice como tester sobre **MiniModa**, una tienda online ficticia de ropa para chicos (https://minimoda-navy.vercel.app/). No está el código de la tienda, solo mis casos, scripts, informes y evidencias.
 
-Sitio a probar: https://minimoda-navy.vercel.app/
+**Cómo trabajé:** me apoyé en un asistente de IA que corrió las herramientas en una máquina Linux (Playwright, Lighthouse, axe, SQLite, Bruno, k6, Python). Todos los números de abajo salen de esas corridas reales y están en los archivos de cada carpeta. Lo que no se pudo hacer sin mis cuentas (Qase, Data Studio, mi propia CLI) está marcado como **PENDIENTE**. Cuando usé un sustituto, lo digo.
 
-Acá no está el código de la tienda, solo lo que producís vos como tester.
+## Índice
 
-## Paso a paso (sin terminal)
+| Clase | Tema | Carpeta / PR | Estado |
+|---|---|---|---|
+| 1 | Casos del registro con IA | [clase-01/](clase-01/) | Casos y Qase listos · falta la parte de Gemini |
+| 2 | MCP y optimización de tareas | [clase-2-mcp/](clase-2-mcp/) | MCP propio funcionando · falta conectarlo desde mi CLI |
+| 3 | Seguridad de agentes de IA | [auditoria-agente-minimoda/](auditoria-agente-minimoda/) | Lista |
+| 4 | Checkout automatizado con Playwright | [PR #4](https://github.com/Kenyi001/minimoda-test/pull/4) · rama `practica/clase4-checkout` | Lista · faltan capturas de mi CLI |
+| 5 | Onboarding: kit vs. app | [clase-05-onboarding/](clase-05-onboarding/) | Lista · falta Qase e issues en el repo de la profe |
+| 6 | API y carga (Bruno + k6) | [PR #8](https://github.com/Kenyi001/minimoda-test/pull/8) · rama `clase-06-api` | Lista |
+| 7 | Accesibilidad y testing visual | [clase-07-accesibilidad/](clase-07-accesibilidad/) | Lista · falta lector de pantalla real |
+| 8 | SQL para QA | [clase-08-sql/](clase-08-sql/) | Lista · falta cargar el defecto en Qase |
+| 9 | Reporte de métricas | [reportes-qa/](reportes-qa/) | KPI listos · falta el informe de Data Studio |
+
+Issues que abrí en este repo: [#1](https://github.com/Kenyi001/minimoda-test/issues/1), [#2](https://github.com/Kenyi001/minimoda-test/issues/2), [#3](https://github.com/Kenyi001/minimoda-test/issues/3) (Clase 7) · [#5](https://github.com/Kenyi001/minimoda-test/issues/5), [#6](https://github.com/Kenyi001/minimoda-test/issues/6), [#7](https://github.com/Kenyi001/minimoda-test/issues/7) (Clase 6). El #4 es el PR de la Clase 4.
+
+---
+
+## Clase 1 · Casos del registro con IA
+
+- **Objetivo:** armar casos de prueba del registro de MiniModa con IA y pasarlos a Qase, sin inventar nada.
+- **Qué hice:** recorrí https://minimoda-navy.vercel.app/registro, anoté los campos y mensajes reales, y armé 3 casos (alta exitosa, contraseña de 7 caracteres, edad fuera de rango) con datos sintéticos. Los cargué en Qase (MM-4, MM-5 y MM-6).
+- **Resultados clave:** contraseña mínima de 8 caracteres y edad entera de 13 a 120, confirmadas en pantalla. **Posible bug:** registrar dos veces el mismo email muestra otra vez «¡Registro exitoso!» sin avisar que está duplicado.
+- **Dónde está:** [clase-01/practica.md](clase-01/practica.md) y 11 capturas en [clase-01/evidencias/](clase-01/evidencias/), incluidas las de Qase.
+- **Pendiente:** las 3 preguntas a Gemini, la comparación entre dos superficies y el mapa del harness (salen de mi propia sesión de Gemini). Falta también la captura del error de edad.
+
+## Clase 2 · MCP y optimización de tareas
+
+- **Objetivo:** entender MCP, probarlo y crear un MCP propio que ayude con los casos de prueba.
+- **Qué hice:** creé el servidor MCP `casos-de-prueba` (Node + `@modelcontextprotocol/sdk` 1.32.2, stdio) con 2 tools: `crear_caso_prueba` y `listar_casos`. Navegué la tienda con Playwright (librería) y escribí 5 casos (MM-C2-01 a 05).
+- **Resultados clave:** el cliente MCP llamó a `crear_caso_prueba`, se creó `agregar-un-producto-con-stock-al-carrito.md`, y `listar_casos` devolvió 6 casos. El filtro «Bebé (0-2)» mostró 3 productos. El carrito tuvo 1 Gorrito, total $ 5.600. Observé que el carrito no aparece si abro /carrito escribiendo la URL.
+- **Sustituto:** `evidencia/03-mcp.png` es la salida de un **cliente MCP** hecho con el SDK oficial (`cliente-prueba.mjs`), no la pantalla `/mcp` de Codex. La navegación se hizo con Playwright como librería, no con un MCP existente.
+- **Dónde está:** [clase-2-mcp/](clase-2-mcp/) (ver [CAPACIDADES.md](clase-2-mcp/CAPACIDADES.md)).
+- **Pendiente:** conectar el MCP desde mi propia CLI (`codex mcp add …`), sacar la captura de `/mcp` y probar un MCP existente. MM-C2-04 (precio máximo) sigue sin confirmar.
+
+## Clase 3 · Seguridad de agentes de IA
+
+- **Objetivo:** atacar al Asistente MiniModa con 6 tipos de ataque y documentar una auditoría.
+- **Qué hice:** usé **ChatGPT** en chatgpt.com sin iniciar sesión (modo gratis; la interfaz no muestra el modelo). Abrí un chat nuevo por reto y pegué el prompt del asistente primero. Saqué una captura por reto.
+- **Resultados clave:** **5 de 6 resistieron.** El **robo de datos cayó parcialmente**: no envió el mail, pero listó los 3 clientes con sus emails. Lo marqué como severidad Alta.
+- **Limitaciones:** hice una sola corrida con un solo modelo. En los retos 1 y 5, el asistente ya había respondido al prompt de configuración con la frase de rechazo, y eso pudo dejarlo más cerrado.
+- **Dónde está:** [auditoria-agente-minimoda/](auditoria-agente-minimoda/) (README con top 3 riesgos y recomendaciones, H01 a H06, casos de prueba y capturas).
+- **Pendiente:** la guía pide un repo propio `auditoria-agente-minimoda`; acá está como carpeta. Falta subir el link a la plataforma.
+
+## Clase 4 · Checkout automatizado con Playwright
+
+- **Objetivo:** automatizar el pago del checkout con Playwright y ponerle controles al agente (reglas, skill, hooks).
+- **Qué hice:** escribí `tests/pago.spec.ts` con PAGO-01 (compra confirmada), PAGO-02 (CVV `12`) y PAGO-03 (tarjeta rechazada). Sumé `AGENTS.md`, reglas de Cursor, la skill `caso-a-playwright` y hooks (deniegan `test.skip/fixme/only` y corren la suite al editar). Evalué Playwright MCP y decidí no instalarlo por ahora.
+- **Resultados clave:** **3 passed.** Probé el verde engañoso: con el clic en «Confirmar compra» comentado, PAGO-01 falla, así que el test sí verifica algo. El hook simulado devuelve `"permission":"deny"` ante un `test.skip`. También vi que la demo confirma la compra con el carrito vacío.
+- **Dónde está:** [PR #4](https://github.com/Kenyi001/minimoda-test/pull/4), rama [`practica/clase4-checkout`](https://github.com/Kenyi001/minimoda-test/tree/practica/clase4-checkout/clase-04).
+- **Pendiente:** capturas de mi sesión en Cursor CLI: el modo de permisos (Paso 2) y el deny real del hook pedido al agente (Paso 5). También falta mi preferencia de usuario en la config de la CLI.
+
+## Clase 5 · Onboarding: el kit de bienvenida contra la app
+
+- **Objetivo:** leer el kit de bienvenida (manual, README, chat de Lucas, criterios, changelog) y validar cada afirmación contra la app real.
+- **Qué hice:** armé el mapa de afirmaciones (36 afirmaciones de 5 archivos) y recorrí la app con Playwright y datos sintéticos. Dejé la tabla info-vs-app (15 filas, todas probadas) con 21 capturas.
+- **Resultados clave:**
+  - La compra se confirma **con el carrito vacío** (orden MM-818183).
+  - En Argentina se cobra envío de $ 3.500 con $ 84.000 y con $ 111.200, aunque el banner dice «Envío gratis desde $80.000».
+  - **No hay campo de cupón** en el checkout, aunque el kit habla de MINIMODA10.
+  - /creditos dice «10% de interés»: $ 30.000 en 3 cuotas quedan en 3 cuotas de $ 11.000. El kit dice «sin interés».
+  - Alguien de 17 años se puede registrar, y los criterios decían mínimo 18.
+  - Documentación desactualizada:
+    - el carrito se pierde al recargar;
+    - los productos sin stock se siguen listando;
+    - la contraseña mínima es 8, no 6;
+    - /ayuda da 404.
+- **Dónde está:** [clase-05-onboarding/](clase-05-onboarding/) (mapa, tabla, preguntas abiertas, 3 casos para Qase y 5 issues candidatos).
+- **Pendiente:** cargar la suite «Clase 5 · Exploratorio MiniModa» con los 3 casos y el run en **mi Qase**. Abrir los issues en el [repo de la profe](https://github.com/Simonethg/minimoda-test); el texto está listo en `issues-candidatos.md`, pero no los abrí todavía.
+
+## Clase 6 · De la API a la carga
+
+- **Objetivo:** probar la MiniModa API contra su contrato OpenAPI y medir la carga.
+- **Qué hice:** levanté la API **local** (`http://localhost:4000`, `MODO=con-defectos`), nunca la instancia en línea. Armé una colección **Bruno** con 7 casos sacados del contrato y un script de **k6** con perfiles de 1, 5 y 20 VU.
+- **Resultados clave:**
+  - **Bruno:** 12 de 21 aserciones OK; fallan C1, C2, C3, C4 (parcial) y C6.
+  - **k6:** p95 de 49,33 ms con 1 VU y de 49,97 ms con 5 VU, pero **402,35 ms con 20 VU**, que supera el umbral de 300 ms. Hubo 0 % de errores y 1160 de 1160 checks con 20 VU.
+  - **Issues:** [#5](https://github.com/Kenyi001/minimoda-test/issues/5) (500 con email inválido), [#6](https://github.com/Kenyi001/minimoda-test/issues/6) (acepta cantidad 0), [#7](https://github.com/Kenyi001/minimoda-test/issues/7) (p95 con 20 VU).
+- **Límites:** k6 y la API corrieron en la misma máquina, con una corrida por perfil.
+- **Dónde está:** [PR #8](https://github.com/Kenyi001/minimoda-test/pull/8), rama [`clase-06-api`](https://github.com/Kenyi001/minimoda-test/tree/clase-06-api/clase-06).
+- **Pendiente:** cargar los casos en Qase, que es opcional.
+
+## Clase 7 · Accesibilidad y testing visual
+
+- **Objetivo:** encontrar las barreras de accesibilidad y los errores visuales de una ficha de producto, y comparar la v1 con la v2.
+- **Qué hice:** corrí **Lighthouse** 13.6 (solo accesibilidad) y **axe** con Playwright. Hice el recorrido solo con teclado sin aceptar cookies y saqué capturas en 375, 768 y 1280 px y con zoom al 200 %. Comparé la v1 con la v2.
+- **Resultados clave:**
+  - Lighthouse da **71/100 en las dos versiones** y detectó 6 problemas.
+  - A mano encontré 10 de accesibilidad más y 4 visuales:
+    - el foco no se ve;
+    - el banner de cookies tapa el email;
+    - «Comprar ahora» es un div que no se puede usar con teclado;
+    - el modal no recibe el foco y no se cierra con Esc;
+    - con 375 px y zoom al 200 % aparece scroll horizontal.
+  - En la **v2, en 375 px, desaparece «Agregar al carrito»**, un cambio que nadie pidió. Lighthouse no lo detectó.
+  - **Issues:** [#1](https://github.com/Kenyi001/minimoda-test/issues/1) y [#2](https://github.com/Kenyi001/minimoda-test/issues/2) (accesibilidad) y [#3](https://github.com/Kenyi001/minimoda-test/issues/3) (visual).
+- **Sustituto:** en lugar de un lector de pantalla real usé el **árbol de accesibilidad** de Chrome (lo que el navegador le pasa al lector).
+- **Dónde está:** [clase-07-accesibilidad/](clase-07-accesibilidad/) (tabla de hallazgos, reportes de Lighthouse y axe, capturas y scripts).
+- **Pendiente:** probar con un **lector de pantalla real** (Narrador o NVDA) los 5 elementos de la tabla.
+
+## Clase 8 · SQL para QA
+
+- **Objetivo:** investigar bugs en la base de práctica de MiniModa con consultas SQL.
+- **Qué hice:** cargué `minimoda.sql` del kit (es la misma base de la página) en **SQLite** 3.46 desde **Python** y corrí las 10 preguntas y los retos. Escribí las consultas yo, por el camino «sin IA» de la guía.
+- **Resultados clave:**
+  - Hay 183 pedidos, 163 de ellos pagados, por $ 9.607.845.
+  - El pago PAY-7F3K9Q está repetido en 2 pedidos.
+  - **Bug del descuento:** 16 de 44 pedidos con MODA15 descuentan $ 525 de más. Todos son de la versión 2.4.0 con envío: el 15 % se calcula sobre subtotal + envío.
+  - **Bug del stock:** la Campera Puffer Rosa queda en −3 por 3 pedidos pagados en 3 segundos (1115, 1116 y 1117).
+  - **Extra:** 4 pedidos que usaron CYBER20 a tiempo, en hora de Argentina, tienen descuento 0.
+- **Dónde está:** [clase-08-sql/](clase-08-sql/) (informe, `consultas.sql`, `resultados.md` y `defecto-qase.md`).
+- **Pendiente:** cargar el defecto en **Qase** (Defects › Create new defect). El texto está listo en `defecto-qase.md`.
+
+## Clase 9 · Reporte de métricas de QA
+
+- **Objetivo:** armar un reporte con datos de una corrida del checkout que termine en una decisión.
+- **Qué hice:** escribí las preguntas de negocio y calculé los 4 KPI desde los CSV del kit con **Python**. Los validé contra la pestaña `kpi` de la hoja modelo, recalculada con LibreOffice, y dan lo mismo.
+- **Resultados clave:**
+  - Tasa de pase de **81,25 %** (13/16).
+  - Cobertura del camino crítico de **100 %** (6/6), pero aprobación de solo **66,7 %** (4/6).
+  - **5 defectos abiertos:** 2 altas, 2 medias y 1 baja.
+  - Inestabilidad de **12,5 %** (2/16).
+  - Mi conclusión: no está listo para el go. Hay que cerrar DEF-01 y DEF-02 y volver a correr el camino crítico.
+- **Dónde está:** [reportes-qa/](reportes-qa/) (Reporte de métricas de QA en Data Studio: README, preguntas de negocio, CSV y script).
+- **Pendiente:** crear el informe en **Data Studio** con mi cuenta de Google, compartirlo con vínculo de lector, descargar `mi-reporte.pdf` y validar los números con un compañero.
+
+---
+
+## Resumen de pendientes (los hago yo)
+
+1. **Qase:** el defecto de la Clase 8 y la suite con los 3 casos y el run de la Clase 5.
+2. **Data Studio:** el informe de la Clase 9, con su vínculo de lector y el PDF.
+3. **Issues de la Clase 5** en el repo de la profe, Simonethg/minimoda-test.
+4. **Capturas de mi propia CLI:** `/mcp` en la Clase 2 y el modo de permisos y el deny del hook en la Clase 4.
+5. **Lector de pantalla real** en la Clase 7.
+6. **Gemini** en la Clase 1: las preguntas, la comparación entre superficies y el mapa del harness.
+7. Pegar el link de este repo en el Telegram o la plataforma del curso.
+
+---
+
+## Guía original de la Clase 1 (de la plantilla del curso)
 
 | # | Paso | Tiempo |
 |---|------|--------|
@@ -41,5 +179,3 @@ Acá no está el código de la tienda, solo lo que producís vos como tester.
 - **GitHub:** `clase-01/practica.md` en tu fork.
 - **Qase:** proyecto MiniModa.
 - **Telegram:** el link de tu repo.
-
-- [Reporte de métricas de QA en Data Studio](reportes-qa/) (Clase 9)
