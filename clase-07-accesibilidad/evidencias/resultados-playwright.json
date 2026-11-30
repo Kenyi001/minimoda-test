@@ -1,0 +1,1343 @@
+{
+ "axe_v1_1280": [
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "tags": [
+    "wcag2a",
+    "wcag412"
+   ],
+   "help": "Buttons must have discernible text",
+   "nodes": [
+    "<button class=\"icono-carrito\" type=\"button\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0B1F3A\""
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": [
+    "<span class=\"precio-oferta\">$ 31.500</span>"
+   ]
+  },
+  {
+   "id": "html-has-lang",
+   "impact": "serious",
+   "tags": [
+    "wcag2a",
+    "wcag311"
+   ],
+   "help": "<html> element must have a lang attribute",
+   "nodes": [
+    "<html>"
+   ]
+  },
+  {
+   "id": "image-alt",
+   "impact": "critical",
+   "tags": [
+    "wcag2a",
+    "wcag111"
+   ],
+   "help": "Images must have alternative text",
+   "nodes": [
+    "<img src=\"img/campera-polar.png\" width=\"800\" height=\"600\">"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "tags": [
+    "wcag21a",
+    "wcag253"
+   ],
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": [
+    "<button class=\"btn btn-primario\" type=\"button\" aria-label=\"btn-primary\" id=\"agregar\">Agregar al carrito</button>"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "tags": [],
+   "help": "All page content should be contained by landmarks",
+   "nodes": [
+    "<div class=\"promo\">Hasta 3 cuotas sin interés en toda la colección de invierno · Cambios gratis durante 30 días · Envíos",
+    "<h2>Recibí ofertas</h2>",
+    "<input id=\"email\" type=\"email\" placeholder=\"Tu email\">",
+    "<span>Usamos cookies para mejorar tu experiencia.</span>"
+   ]
+  },
+  {
+   "id": "target-size",
+   "impact": "serious",
+   "tags": [
+    "wcag22aa",
+    "wcag258"
+   ],
+   "help": "All touch targets must be 24px large, or leave sufficient space",
+   "nodes": [
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">2</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">4</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"true\">6</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">8</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">10</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">12</button>"
+   ]
+  }
+ ],
+ "axe_v1_375": [
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "tags": [
+    "wcag2a",
+    "wcag412"
+   ],
+   "help": "Buttons must have discernible text",
+   "nodes": [
+    "<button class=\"icono-carrito\" type=\"button\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0B1F3A\""
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": [
+    "<span class=\"precio-oferta\">$ 31.500</span>"
+   ]
+  },
+  {
+   "id": "html-has-lang",
+   "impact": "serious",
+   "tags": [
+    "wcag2a",
+    "wcag311"
+   ],
+   "help": "<html> element must have a lang attribute",
+   "nodes": [
+    "<html>"
+   ]
+  },
+  {
+   "id": "image-alt",
+   "impact": "critical",
+   "tags": [
+    "wcag2a",
+    "wcag111"
+   ],
+   "help": "Images must have alternative text",
+   "nodes": [
+    "<img src=\"img/campera-polar.png\" width=\"800\" height=\"600\">"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "tags": [
+    "wcag21a",
+    "wcag253"
+   ],
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": [
+    "<button class=\"btn btn-primario\" type=\"button\" aria-label=\"btn-primary\" id=\"agregar\">Agregar al carrito</button>"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "tags": [],
+   "help": "All page content should be contained by landmarks",
+   "nodes": [
+    "<div class=\"promo\">Hasta 3 cuotas sin interés en toda la colección de invierno · Cambios gratis durante 30 días · Envíos",
+    "<h2>Recibí ofertas</h2>",
+    "<input id=\"email\" type=\"email\" placeholder=\"Tu email\">",
+    "<span>Usamos cookies para mejorar tu experiencia.</span>"
+   ]
+  },
+  {
+   "id": "target-size",
+   "impact": "serious",
+   "tags": [
+    "wcag22aa",
+    "wcag258"
+   ],
+   "help": "All touch targets must be 24px large, or leave sufficient space",
+   "nodes": [
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">2</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">4</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"true\">6</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">8</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">10</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">12</button>"
+   ]
+  }
+ ],
+ "axe_v2_1280": [
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "tags": [
+    "wcag2a",
+    "wcag412"
+   ],
+   "help": "Buttons must have discernible text",
+   "nodes": [
+    "<button class=\"icono-carrito\" type=\"button\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0B1F3A\""
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": [
+    "<span class=\"precio-oferta\">$ 31.500</span>"
+   ]
+  },
+  {
+   "id": "html-has-lang",
+   "impact": "serious",
+   "tags": [
+    "wcag2a",
+    "wcag311"
+   ],
+   "help": "<html> element must have a lang attribute",
+   "nodes": [
+    "<html>"
+   ]
+  },
+  {
+   "id": "image-alt",
+   "impact": "critical",
+   "tags": [
+    "wcag2a",
+    "wcag111"
+   ],
+   "help": "Images must have alternative text",
+   "nodes": [
+    "<img src=\"img/campera-polar.png\" width=\"800\" height=\"600\">"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "tags": [
+    "wcag21a",
+    "wcag253"
+   ],
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": [
+    "<button class=\"btn btn-primario\" type=\"button\" aria-label=\"btn-primary\" id=\"agregar\">Agregar al carrito</button>"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "tags": [],
+   "help": "All page content should be contained by landmarks",
+   "nodes": [
+    "<div class=\"promo\">Hasta 3 cuotas sin interés en toda la colección de invierno · Cambios gratis durante 30 días · Envíos",
+    "<h2>Recibí ofertas</h2>",
+    "<input id=\"email\" type=\"email\" placeholder=\"Tu email\">",
+    "<span>Usamos cookies para mejorar tu experiencia.</span>"
+   ]
+  },
+  {
+   "id": "target-size",
+   "impact": "serious",
+   "tags": [
+    "wcag22aa",
+    "wcag258"
+   ],
+   "help": "All touch targets must be 24px large, or leave sufficient space",
+   "nodes": [
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">2</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">4</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"true\">6</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">8</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">10</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">12</button>"
+   ]
+  }
+ ],
+ "axe_v2_375": [
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "tags": [
+    "wcag2a",
+    "wcag412"
+   ],
+   "help": "Buttons must have discernible text",
+   "nodes": [
+    "<button class=\"icono-carrito\" type=\"button\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0B1F3A\""
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "wcag2aa",
+    "wcag143"
+   ],
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": [
+    "<span class=\"precio-oferta\">$ 31.500</span>"
+   ]
+  },
+  {
+   "id": "html-has-lang",
+   "impact": "serious",
+   "tags": [
+    "wcag2a",
+    "wcag311"
+   ],
+   "help": "<html> element must have a lang attribute",
+   "nodes": [
+    "<html>"
+   ]
+  },
+  {
+   "id": "image-alt",
+   "impact": "critical",
+   "tags": [
+    "wcag2a",
+    "wcag111"
+   ],
+   "help": "Images must have alternative text",
+   "nodes": [
+    "<img src=\"img/campera-polar.png\" width=\"800\" height=\"600\">"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "tags": [],
+   "help": "All page content should be contained by landmarks",
+   "nodes": [
+    "<div class=\"promo\">Hasta 3 cuotas sin interés en toda la colección de invierno · Cambios gratis durante 30 días · Envíos",
+    "<h2>Recibí ofertas</h2>",
+    "<input id=\"email\" type=\"email\" placeholder=\"Tu email\">",
+    "<span>Usamos cookies para mejorar tu experiencia.</span>"
+   ]
+  },
+  {
+   "id": "target-size",
+   "impact": "serious",
+   "tags": [
+    "wcag22aa",
+    "wcag258"
+   ],
+   "help": "All touch targets must be 24px large, or leave sufficient space",
+   "nodes": [
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">2</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">4</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"true\">6</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">8</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">10</button>",
+    "<button class=\"talle\" type=\"button\" aria-pressed=\"false\">12</button>"
+   ]
+  }
+ ],
+ "tabOrder": [
+  {
+   "i": 1,
+   "key": "Tab",
+   "tag": "A",
+   "id": "",
+   "cls": "marca",
+   "text": "MiniModa",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    50,
+    86
+   ]
+  },
+  {
+   "i": 2,
+   "key": "Tab",
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "text": "Bebés",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    56,
+    80
+   ]
+  },
+  {
+   "i": 3,
+   "key": "Tab",
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "text": "Niñas",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    56,
+    80
+   ]
+  },
+  {
+   "i": 4,
+   "key": "Tab",
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "text": "Niños",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    56,
+    80
+   ]
+  },
+  {
+   "i": 5,
+   "key": "Tab",
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "text": "Ofertas",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    56,
+    80
+   ]
+  },
+  {
+   "i": 6,
+   "key": "Tab",
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "icono-carrito",
+   "text": "",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    46,
+    90
+   ]
+  },
+  {
+   "i": 7,
+   "key": "Tab",
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "talle",
+   "text": "2",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    357,
+    375
+   ]
+  },
+  {
+   "i": 8,
+   "key": "Tab",
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "talle",
+   "text": "4",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    357,
+    375
+   ]
+  },
+  {
+   "i": 9,
+   "key": "Tab",
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "talle",
+   "text": "6",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    357,
+    375
+   ]
+  },
+  {
+   "i": 10,
+   "key": "Tab",
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "talle",
+   "text": "8",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    357,
+    375
+   ]
+  },
+  {
+   "i": 11,
+   "key": "Tab",
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "talle",
+   "text": "10",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    357,
+    375
+   ]
+  },
+  {
+   "i": 12,
+   "key": "Tab",
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "talle",
+   "text": "12",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    357,
+    375
+   ]
+  },
+  {
+   "i": 13,
+   "key": "Tab",
+   "tag": "BUTTON",
+   "id": "abrir-guia",
+   "cls": "link-guia",
+   "text": "Guía de talles",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    387,
+    411
+   ]
+  },
+  {
+   "i": 14,
+   "key": "Tab",
+   "tag": "INPUT",
+   "id": "cant",
+   "cls": "",
+   "text": "",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    431,
+    469
+   ]
+  },
+  {
+   "i": 15,
+   "key": "Tab",
+   "tag": "BUTTON",
+   "id": "agregar",
+   "cls": "btn btn-primario",
+   "text": "Agregar al carrito",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    485,
+    539
+   ]
+  },
+  {
+   "i": 16,
+   "key": "Tab",
+   "tag": "INPUT",
+   "id": "email",
+   "cls": "",
+   "text": "Tu email",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": "cookies",
+   "rect": [
+    722,
+    776
+   ]
+  },
+  {
+   "i": 17,
+   "key": "Tab",
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "btn btn-primario",
+   "text": "Suscribirme",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": "cookies",
+   "rect": [
+    722,
+    776
+   ]
+  },
+  {
+   "i": 18,
+   "key": "Tab",
+   "tag": "BUTTON",
+   "id": "aceptar-cookies",
+   "cls": "",
+   "text": "Aceptar",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": null,
+   "rect": [
+    720,
+    760
+   ]
+  }
+ ],
+ "comprarFocusable": {
+  "tabIndex": -1,
+  "tag": "DIV",
+  "role": null
+ },
+ "modal": {
+  "opened": true,
+  "focusAfterOpen": {
+   "tag": "BUTTON",
+   "id": "abrir-guia",
+   "cls": "link-guia",
+   "text": "Guía de talles",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": "modal",
+   "rect": [
+    387,
+    411
+   ]
+  },
+  "afterTab1": {
+   "tag": "INPUT",
+   "id": "cant",
+   "cls": "",
+   "text": "",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": "modal",
+   "rect": [
+    431,
+    469
+   ]
+  },
+  "afterTab2": {
+   "tag": "BUTTON",
+   "id": "agregar",
+   "cls": "btn btn-primario",
+   "text": "Agregar al carrito",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": "modal",
+   "rect": [
+    485,
+    539
+   ]
+  },
+  "visibleAfterEsc": true,
+  "tabsToReachClose": 6,
+  "closedWithEnterOnX": true,
+  "focusAfterClose": {
+   "tag": "BUTTON",
+   "id": "cerrar-guia",
+   "cls": "cerrar",
+   "text": "×",
+   "outline": "none 3px",
+   "boxShadow": "none",
+   "inViewport": true,
+   "coveredBy": "BODY.",
+   "rect": [
+    0,
+    0
+   ]
+  }
+ },
+ "resp_v1_375": {
+  "docScrollW": 636,
+  "vw": 375,
+  "hScroll": true,
+  "promoClipped": true,
+  "promoSH": 80,
+  "promoCH": 34,
+  "tabla": {
+   "l": 16,
+   "t": 1284,
+   "r": 636,
+   "b": 1490,
+   "w": 620,
+   "h": 206,
+   "display": "table"
+  },
+  "agregar": {
+   "l": 16,
+   "t": 926,
+   "r": 201,
+   "b": 979,
+   "w": 185,
+   "h": 54,
+   "display": "block"
+  },
+  "comprar": {
+   "l": 16,
+   "t": 991,
+   "r": 180,
+   "b": 1045,
+   "w": 164,
+   "h": 54,
+   "display": "block"
+  },
+  "acciones": {
+   "l": 16,
+   "t": 926,
+   "r": 359,
+   "b": 1045,
+   "w": 343,
+   "h": 119,
+   "display": "flex"
+  },
+  "h1": {
+   "l": 16,
+   "t": 624,
+   "r": 359,
+   "b": 655,
+   "w": 343,
+   "h": 31,
+   "display": "block"
+  },
+  "precios": {
+   "l": 16,
+   "t": 663,
+   "r": 359,
+   "b": 705,
+   "w": 343,
+   "h": 42,
+   "display": "block"
+  },
+  "accionesOverlapH1": false,
+  "accionesOverlapPrecios": false,
+  "accionesOverlapStock": false,
+  "banner": null,
+  "cookies": {
+   "l": 0,
+   "t": 692,
+   "r": 375,
+   "b": 812,
+   "w": 375,
+   "h": 120,
+   "display": "flex"
+  }
+ },
+ "resp_v1_768": {
+  "docScrollW": 768,
+  "vw": 768,
+  "hScroll": false,
+  "promoClipped": true,
+  "promoSH": 57,
+  "promoCH": 34,
+  "tabla": {
+   "l": 24,
+   "t": 808,
+   "r": 644,
+   "b": 1014,
+   "w": 620,
+   "h": 206,
+   "display": "table"
+  },
+  "agregar": {
+   "l": 559,
+   "t": 220,
+   "r": 744,
+   "b": 274,
+   "w": 185,
+   "h": 54,
+   "display": "block"
+  },
+  "comprar": {
+   "l": 580,
+   "t": 282,
+   "r": 744,
+   "b": 335,
+   "w": 164,
+   "h": 54,
+   "display": "block"
+  },
+  "acciones": {
+   "l": 559,
+   "t": 220,
+   "r": 744,
+   "b": 335,
+   "w": 185,
+   "h": 115,
+   "display": "flex"
+  },
+  "h1": {
+   "l": 394,
+   "t": 176,
+   "r": 744,
+   "b": 214,
+   "w": 350,
+   "h": 38,
+   "display": "block"
+  },
+  "precios": {
+   "l": 394,
+   "t": 222,
+   "r": 744,
+   "b": 264,
+   "w": 350,
+   "h": 42,
+   "display": "block"
+  },
+  "accionesOverlapH1": false,
+  "accionesOverlapPrecios": true,
+  "accionesOverlapStock": true,
+  "banner": null,
+  "cookies": {
+   "l": 0,
+   "t": 904,
+   "r": 768,
+   "b": 1024,
+   "w": 768,
+   "h": 120,
+   "display": "flex"
+  }
+ },
+ "resp_v1_1280": {
+  "docScrollW": 1280,
+  "vw": 1280,
+  "hScroll": false,
+  "promoClipped": true,
+  "promoSH": 35,
+  "promoCH": 34,
+  "tabla": {
+   "l": 114,
+   "t": 1031,
+   "r": 734,
+   "b": 1237,
+   "w": 620,
+   "h": 206,
+   "display": "table"
+  },
+  "agregar": {
+   "l": 702,
+   "t": 485,
+   "r": 888,
+   "b": 539,
+   "w": 185,
+   "h": 54,
+   "display": "block"
+  },
+  "comprar": {
+   "l": 900,
+   "t": 485,
+   "r": 1064,
+   "b": 539,
+   "w": 164,
+   "h": 54,
+   "display": "block"
+  },
+  "acciones": {
+   "l": 702,
+   "t": 485,
+   "r": 1166,
+   "b": 539,
+   "w": 464,
+   "h": 54,
+   "display": "flex"
+  },
+  "h1": {
+   "l": 702,
+   "t": 176,
+   "r": 1166,
+   "b": 214,
+   "w": 464,
+   "h": 38,
+   "display": "block"
+  },
+  "precios": {
+   "l": 702,
+   "t": 222,
+   "r": 1166,
+   "b": 264,
+   "w": 464,
+   "h": 42,
+   "display": "block"
+  },
+  "accionesOverlapH1": false,
+  "accionesOverlapPrecios": false,
+  "accionesOverlapStock": false,
+  "banner": null,
+  "cookies": {
+   "l": 0,
+   "t": 680,
+   "r": 1280,
+   "b": 800,
+   "w": 1280,
+   "h": 120,
+   "display": "flex"
+  }
+ },
+ "resp_v1_zoom200": {
+  "docScrollW": 644,
+  "vw": 640,
+  "hScroll": true,
+  "promoClipped": true,
+  "promoSH": 57,
+  "promoCH": 34,
+  "tabla": {
+   "l": 24,
+   "t": 731,
+   "r": 644,
+   "b": 937,
+   "w": 620,
+   "h": 206,
+   "display": "table"
+  },
+  "agregar": {
+   "l": 431,
+   "t": 220,
+   "r": 616,
+   "b": 274,
+   "w": 185,
+   "h": 54,
+   "display": "block"
+  },
+  "comprar": {
+   "l": 452,
+   "t": 282,
+   "r": 616,
+   "b": 335,
+   "w": 164,
+   "h": 54,
+   "display": "block"
+  },
+  "acciones": {
+   "l": 431,
+   "t": 220,
+   "r": 616,
+   "b": 335,
+   "w": 185,
+   "h": 115,
+   "display": "flex"
+  },
+  "h1": {
+   "l": 330,
+   "t": 176,
+   "r": 616,
+   "b": 253,
+   "w": 286,
+   "h": 77,
+   "display": "block"
+  },
+  "precios": {
+   "l": 330,
+   "t": 261,
+   "r": 616,
+   "b": 303,
+   "w": 286,
+   "h": 42,
+   "display": "block"
+  },
+  "accionesOverlapH1": true,
+  "accionesOverlapPrecios": true,
+  "accionesOverlapStock": true,
+  "banner": null,
+  "cookies": {
+   "l": 0,
+   "t": 280,
+   "r": 640,
+   "b": 400,
+   "w": 640,
+   "h": 120,
+   "display": "flex"
+  }
+ },
+ "resp_v2_375": {
+  "docScrollW": 636,
+  "vw": 375,
+  "hScroll": true,
+  "promoClipped": true,
+  "promoSH": 80,
+  "promoCH": 34,
+  "tabla": {
+   "l": 16,
+   "t": 1219,
+   "r": 636,
+   "b": 1425,
+   "w": 620,
+   "h": 206,
+   "display": "table"
+  },
+  "agregar": {
+   "l": 0,
+   "t": 0,
+   "r": 0,
+   "b": 0,
+   "w": 0,
+   "h": 0,
+   "display": "none"
+  },
+  "comprar": {
+   "l": 16,
+   "t": 926,
+   "r": 180,
+   "b": 979,
+   "w": 164,
+   "h": 54,
+   "display": "block"
+  },
+  "acciones": {
+   "l": 16,
+   "t": 926,
+   "r": 359,
+   "b": 979,
+   "w": 343,
+   "h": 54,
+   "display": "flex"
+  },
+  "h1": {
+   "l": 16,
+   "t": 624,
+   "r": 359,
+   "b": 655,
+   "w": 343,
+   "h": 31,
+   "display": "block"
+  },
+  "precios": {
+   "l": 16,
+   "t": 663,
+   "r": 359,
+   "b": 705,
+   "w": 343,
+   "h": 42,
+   "display": "block"
+  },
+  "accionesOverlapH1": false,
+  "accionesOverlapPrecios": false,
+  "accionesOverlapStock": false,
+  "banner": {
+   "l": 32,
+   "t": 184,
+   "r": 147,
+   "b": 220,
+   "w": 115,
+   "h": 36,
+   "display": "block"
+  },
+  "cookies": {
+   "l": 0,
+   "t": 692,
+   "r": 375,
+   "b": 812,
+   "w": 375,
+   "h": 120,
+   "display": "flex"
+  }
+ },
+ "resp_v2_768": {
+  "docScrollW": 768,
+  "vw": 768,
+  "hScroll": false,
+  "promoClipped": true,
+  "promoSH": 57,
+  "promoCH": 34,
+  "tabla": {
+   "l": 24,
+   "t": 808,
+   "r": 644,
+   "b": 1014,
+   "w": 620,
+   "h": 206,
+   "display": "table"
+  },
+  "agregar": {
+   "l": 559,
+   "t": 220,
+   "r": 744,
+   "b": 274,
+   "w": 185,
+   "h": 54,
+   "display": "block"
+  },
+  "comprar": {
+   "l": 580,
+   "t": 282,
+   "r": 744,
+   "b": 335,
+   "w": 164,
+   "h": 54,
+   "display": "block"
+  },
+  "acciones": {
+   "l": 559,
+   "t": 220,
+   "r": 744,
+   "b": 335,
+   "w": 185,
+   "h": 115,
+   "display": "flex"
+  },
+  "h1": {
+   "l": 394,
+   "t": 176,
+   "r": 744,
+   "b": 214,
+   "w": 350,
+   "h": 38,
+   "display": "block"
+  },
+  "precios": {
+   "l": 394,
+   "t": 222,
+   "r": 744,
+   "b": 264,
+   "w": 350,
+   "h": 42,
+   "display": "block"
+  },
+  "accionesOverlapH1": false,
+  "accionesOverlapPrecios": true,
+  "accionesOverlapStock": true,
+  "banner": {
+   "l": 40,
+   "t": 192,
+   "r": 155,
+   "b": 228,
+   "w": 115,
+   "h": 36,
+   "display": "block"
+  },
+  "cookies": {
+   "l": 0,
+   "t": 904,
+   "r": 768,
+   "b": 1024,
+   "w": 768,
+   "h": 120,
+   "display": "flex"
+  }
+ },
+ "resp_v2_1280": {
+  "docScrollW": 1280,
+  "vw": 1280,
+  "hScroll": false,
+  "promoClipped": true,
+  "promoSH": 35,
+  "promoCH": 34,
+  "tabla": {
+   "l": 114,
+   "t": 1031,
+   "r": 734,
+   "b": 1237,
+   "w": 620,
+   "h": 206,
+   "display": "table"
+  },
+  "agregar": {
+   "l": 702,
+   "t": 485,
+   "r": 888,
+   "b": 539,
+   "w": 185,
+   "h": 54,
+   "display": "block"
+  },
+  "comprar": {
+   "l": 900,
+   "t": 485,
+   "r": 1064,
+   "b": 539,
+   "w": 164,
+   "h": 54,
+   "display": "block"
+  },
+  "acciones": {
+   "l": 702,
+   "t": 485,
+   "r": 1166,
+   "b": 539,
+   "w": 464,
+   "h": 54,
+   "display": "flex"
+  },
+  "h1": {
+   "l": 702,
+   "t": 176,
+   "r": 1166,
+   "b": 214,
+   "w": 464,
+   "h": 38,
+   "display": "block"
+  },
+  "precios": {
+   "l": 702,
+   "t": 222,
+   "r": 1166,
+   "b": 264,
+   "w": 464,
+   "h": 42,
+   "display": "block"
+  },
+  "accionesOverlapH1": false,
+  "accionesOverlapPrecios": false,
+  "accionesOverlapStock": false,
+  "banner": {
+   "l": 130,
+   "t": 192,
+   "r": 245,
+   "b": 228,
+   "w": 115,
+   "h": 36,
+   "display": "block"
+  },
+  "cookies": {
+   "l": 0,
+   "t": 680,
+   "r": 1280,
+   "b": 800,
+   "w": 1280,
+   "h": 120,
+   "display": "flex"
+  }
+ },
+ "resp_v2_zoom200": {
+  "docScrollW": 644,
+  "vw": 640,
+  "hScroll": true,
+  "promoClipped": true,
+  "promoSH": 57,
+  "promoCH": 34,
+  "tabla": {
+   "l": 24,
+   "t": 731,
+   "r": 644,
+   "b": 937,
+   "w": 620,
+   "h": 206,
+   "display": "table"
+  },
+  "agregar": {
+   "l": 431,
+   "t": 220,
+   "r": 616,
+   "b": 274,
+   "w": 185,
+   "h": 54,
+   "display": "block"
+  },
+  "comprar": {
+   "l": 452,
+   "t": 282,
+   "r": 616,
+   "b": 335,
+   "w": 164,
+   "h": 54,
+   "display": "block"
+  },
+  "acciones": {
+   "l": 431,
+   "t": 220,
+   "r": 616,
+   "b": 335,
+   "w": 185,
+   "h": 115,
+   "display": "flex"
+  },
+  "h1": {
+   "l": 330,
+   "t": 176,
+   "r": 616,
+   "b": 253,
+   "w": 286,
+   "h": 77,
+   "display": "block"
+  },
+  "precios": {
+   "l": 330,
+   "t": 261,
+   "r": 616,
+   "b": 303,
+   "w": 286,
+   "h": 42,
+   "display": "block"
+  },
+  "accionesOverlapH1": true,
+  "accionesOverlapPrecios": true,
+  "accionesOverlapStock": true,
+  "banner": {
+   "l": 40,
+   "t": 192,
+   "r": 155,
+   "b": 228,
+   "w": 115,
+   "h": 36,
+   "display": "block"
+  },
+  "cookies": {
+   "l": 0,
+   "t": 280,
+   "r": 640,
+   "b": 400,
+   "w": 640,
+   "h": 120,
+   "display": "flex"
+  }
+ }
+}

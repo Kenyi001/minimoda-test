@@ -1,0 +1,74 @@
+- text: Hasta 3 cuotas sin interés en toda la colección de invierno · Cambios gratis durante 30 días · Envíos a todo el país
+- banner:
+  - link "MiniModa":
+    - /url: "#"
+  - navigation:
+    - link "Bebés":
+      - /url: "#"
+    - link "Niñas":
+      - /url: "#"
+    - link "Niños":
+      - /url: "#"
+    - link "Ofertas":
+      - /url: "#"
+  - button:
+    - img
+- main:
+  - paragraph: Inicio › Niños › Abrigos › Campera polar infantil
+  - img
+  - img "IMG_2041.jpg"
+  - heading "Campera polar infantil" [level=1]
+  - text: $ 42.000$ 31.500
+  - paragraph: Quedan 3 unidades · actualizado a las 11:48
+  - paragraph: Talle
+  - button "2"
+  - button "4"
+  - button "6" [pressed]
+  - button "8"
+  - button "10"
+  - button "12"
+  - button "Guía de talles"
+  - text: Cantidad
+  - spinbutton "Cantidad": "1"
+  - button "btn-primary": Agregar al carrito
+  - text: Comprar ahora
+  - heading "Descripción" [level=2]
+  - paragraph: Campera de polar suave, con cierre y bolsillos. Ideal para días fríos y para usar debajo de una campera de lluvia.
+  - heading "Tabla de talles" [level=2]
+  - table:
+    - rowgroup:
+      - row "Talle Edad Altura (cm) Pecho (cm) Largo de manga (cm)":
+        - columnheader "Talle"
+        - columnheader "Edad"
+        - columnheader "Altura (cm)"
+        - columnheader "Pecho (cm)"
+        - columnheader "Largo de manga (cm)"
+      - row "2 2 años 86–92 54 30":
+        - cell "2"
+        - cell "2 años"
+        - cell "86–92"
+        - cell "54"
+        - cell "30"
+      - row "4 4 años 98–104 58 34":
+        - cell "4"
+        - cell "4 años"
+        - cell "98–104"
+        - cell "58"
+        - cell "34"
+      - row "6 6 años 110–116 62 38":
+        - cell "6"
+        - cell "6 años"
+        - cell "110–116"
+        - cell "62"
+        - cell "38"
+      - row "8 8 años 122–128 66 42":
+        - cell "8"
+        - cell "8 años"
+        - cell "122–128"
+        - cell "66"
+        - cell "42"
+- heading "Recibí ofertas" [level=2]
+- textbox "Tu email"
+- button "Suscribirme"
+- text: Usamos cookies para mejorar tu experiencia.
+- button "Aceptar"
