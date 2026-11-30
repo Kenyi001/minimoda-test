@@ -30,8 +30,8 @@
 2. Calidad de los casos: PENDIENTE
 3. Cuántas cosas inventó: PENDIENTE
 
-## 6. Mis 3 mejores casos (cargados en Qase, proyecto MiniModa)
-Revisados contra la página real el 28/11/2026. Captura de la suite en Qase: `evidencias/qase-suite-casos.png` (PENDIENTE)
+## 6. Mis 3 mejores casos (para cargar en Qase, proyecto MiniModa)
+Revisados contra la página real el 28/11/2026 (el caso 3 también el 30/11/2026). **PENDIENTE:** cargarlos en mi Qase y subir la captura de la suite (`evidencias/qase-suite-casos.png`) y de cada caso. Las capturas de `evidencias/ejemplo-profe/` son el ejemplo de la profe, no las mías.
 
 ### Caso 1: Registro: alta exitosa con datos válidos
 - Tipo / prioridad: functional / high
@@ -67,7 +67,7 @@ Revisados contra la página real el 28/11/2026. Captura de la suite en Qase: `ev
   3. Cambiar Edad a `121` y clic en "Crear cuenta"
   4. Cambiar Edad a `13` y luego a `120`
 - Resultado esperado: Con 12 y 121 no registra y bajo Edad aparece "La edad debe estar entre 13 y 120.". Con 13 y 120 se acepta sin error de edad.
-- Evidencia: PENDIENTE captura del error de edad (`evidencias/registro-edad-12.png`)
+- Evidencia: `evidencias/registro-edad-12.png` (edad 12 → «La edad debe estar entre 13 y 120.», sin registro; 30/11/2026)
 
 ### Hallazgo extra (posible bug)
 - Registrar dos veces el mismo email (`ana.prueba+64703@example.com`) muestra otra vez "¡Registro exitoso!" sin ningún aviso de email duplicado.
