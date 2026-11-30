@@ -20,6 +20,90 @@ Soy Dax Tellez (Kenyi001). Este es mi repo de práctica del curso **TestingAI** 
 
 Issues que abrí en este repo: [#1](https://github.com/Kenyi001/minimoda-test/issues/1), [#2](https://github.com/Kenyi001/minimoda-test/issues/2), [#3](https://github.com/Kenyi001/minimoda-test/issues/3) (Clase 7) · [#5](https://github.com/Kenyi001/minimoda-test/issues/5), [#6](https://github.com/Kenyi001/minimoda-test/issues/6), [#7](https://github.com/Kenyi001/minimoda-test/issues/7) (Clase 6). El #4 es el PR de la Clase 4.
 
+## Entregas (qué pedía cada tarea y dónde quedó)
+
+Estados: ✅ Completo · 🟡 Completo con sustituto · 🔴 Incompleto (falta algo que pide la guía).
+
+### Clase 1 · Casos del registro con IA
+- **Tarea pedida:** armar casos del registro de MiniModa con Gemini (3 preguntas, dos superficies, mapa del harness), cargar 3 casos en Qase con capturas y entregar `clase-01/practica.md` + link en Telegram.
+- **Lo que entregué:**
+  - `clase-01/practica.md` (recorrido, 3 casos, bug del email duplicado)
+  - `clase-01/evidencias/`: 8 capturas mías de la página (incluida `registro-edad-12.png`)
+  - `clase-01/evidencias/ejemplo-profe/`: las 4 capturas de Qase que venían en el fork (**son el ejemplo de la profe, no mías**)
+- **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/clase-01
+- **Estado:** 🔴 Incompleto. Falta: superficie y por qué, 3 preguntas a Gemini (acierto y error), primer modo, comparación de 3 líneas, mapa del harness, cargar los 3 casos en **mi** Qase y subir mis capturas, y pegar el link en Telegram.
+
+### Clase 2 · MCP y optimización de tareas
+- **Tarea pedida:** probar un MCP existente, crear un MCP propio para casos de prueba y entregar `clase-2-mcp/` con `casos/`, `CAPACIDADES.md` y 3 capturas.
+- **Lo que entregué:**
+  - `clase-2-mcp/mcp-casos-de-prueba/` (servidor MCP propio `casos-de-prueba` y clientes de prueba)
+  - `clase-2-mcp/casos/` (MM-C2-01 a 05 verificados + 1 caso generado por el MCP)
+  - `clase-2-mcp/CAPACIDADES.md` y `clase-2-mcp/evidencia/` (capturas, salida de Playwright MCP)
+- **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/clase-2-mcp
+- **Estado:** 🟡 Completo con sustituto. `03-mcp.png` es la salida de un cliente del SDK, no la pantalla `/mcp`. Falta conectar el MCP desde mi CLI (`codex mcp add`) y capturar `/mcp`.
+
+### Clase 3 · Seguridad de agentes de IA
+- **Tarea pedida:** atacar al Asistente MiniModa con 6 retos y armar un repo público `auditoria-agente-minimoda` (README, `hallazgos/`, `casos-de-prueba.md`, `evidencias/`); subir el link a la plataforma.
+- **Lo que entregué:**
+  - `auditoria-agente-minimoda/README.md` (resumen, top 3 riesgos, recomendaciones)
+  - `auditoria-agente-minimoda/hallazgos/` H01 a H06, `casos-de-prueba.md`, `ataques.md`, `prompt-asistente.txt`
+  - `auditoria-agente-minimoda/evidencias/`: 6 capturas de ChatGPT (5 resistieron, 1 cayó parcialmente)
+- **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/auditoria-agente-minimoda
+- **Estado:** 🟡 Completo con sustituto. Está como carpeta de este repo; la guía pide un repo propio con ese nombre. Falta crearlo (si quiero) y subir el link a la plataforma.
+
+### Clase 4 · Checkout automatizado con Playwright
+- **Tarea pedida:** automatizar el pago del checkout con Playwright desde una CLI de agente, con reglas, skill y hooks, y entregarlo en una rama con PR.
+- **Lo que entregué:**
+  - `clase-04/tests/pago.spec.ts` (PAGO-01/02/03, cada uno con una prenda en el carrito; 3 passed)
+  - `AGENTS.md`, reglas de Cursor, skill `caso-a-playwright`, hooks, `casos/pago.md`, `docs/evaluacion-playwright-mcp.md`
+  - `clase-04/evidencias/` (salidas, reporte HTML, capturas, verde engañoso, hook deny simulado)
+- **Enlace de entrega:** PR https://github.com/Kenyi001/minimoda-test/pull/4 · rama https://github.com/Kenyi001/minimoda-test/tree/practica/clase4-checkout/clase-04
+- **Estado:** 🟡 Completo con sustituto. Falta: captura del modo de permisos de mi CLI (Paso 2), el deny real del hook pedido al agente (Paso 5) y mi preferencia de usuario en la config de la CLI. PR abierto sin mergear.
+
+### Clase 5 · Onboarding: kit de bienvenida vs. app
+- **Tarea pedida:** mapa de afirmaciones del kit, tabla info-vs-app y preguntas abiertas; suite «Clase 5 · Exploratorio MiniModa» con 3 casos y run en mi Qase; issues en el repo de la profe.
+- **Lo que entregué:**
+  - `clase-05-onboarding/mapa-afirmaciones.md` (49 afirmaciones, 46 comparadas)
+  - `tabla-info-vs-app.md` (15 filas con evidencia), `preguntas-abiertas.md`
+  - `casos-qase.md` y `issues-candidatos.md` (textos listos), `evidencias/` (21 capturas), `scripts/`
+- **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/clase-05-onboarding · issues van en https://github.com/Simonethg/minimoda-test/issues
+- **Estado:** 🔴 Incompleto. Falta: cargar la suite con los 3 casos y el run en mi Qase, y abrir los 5 issues en Simonethg/minimoda-test.
+
+### Clase 6 · De la API a la carga
+- **Tarea pedida:** probar la MiniModa API local contra su contrato (colección por CLI), carga con k6 a 1/5/20 VU, 2 issues `api` (+1 `performance`) y un PR sin mergear.
+- **Lo que entregué:**
+  - `clase-06/informe-api-y-carga.md`, `coleccion/` (Bruno), `resultados/coleccion.txt` (12 de 21 OK)
+  - `clase-06/k6/carga.js` y `k6/resultados/` (p95 402,35 ms con 20 VU)
+  - Issues [#5](https://github.com/Kenyi001/minimoda-test/issues/5), [#6](https://github.com/Kenyi001/minimoda-test/issues/6) (`api`) y [#7](https://github.com/Kenyi001/minimoda-test/issues/7) (`performance`)
+- **Enlace de entrega:** PR https://github.com/Kenyi001/minimoda-test/pull/8 · rama https://github.com/Kenyi001/minimoda-test/tree/clase-06-api/clase-06
+- **Estado:** ✅ Completo. PR abierto sin mergear, como pide la guía. Qase es opcional.
+
+### Clase 7 · Accesibilidad y testing visual
+- **Tarea pedida:** Lighthouse, teclado, lector de pantalla, 375 px / zoom 200 % y v1 vs v2; tabla de hallazgos con «¿Lo detectó Lighthouse?» y 3 issues (2 de accesibilidad y 1 visual).
+- **Lo que entregué:**
+  - `clase-07-accesibilidad/README.md` (16 hallazgos de accesibilidad + 4 visuales)
+  - `evidencias/` (Lighthouse, axe, árbol de accesibilidad, 20 capturas), `scripts/`
+  - Issues [#1](https://github.com/Kenyi001/minimoda-test/issues/1), [#2](https://github.com/Kenyi001/minimoda-test/issues/2) (`accesibilidad`) y [#3](https://github.com/Kenyi001/minimoda-test/issues/3) (`visual`)
+- **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/clase-07-accesibilidad
+- **Estado:** 🟡 Completo con sustituto. Usé el árbol de accesibilidad de Chrome en lugar de un lector real. Falta probar con Narrador o NVDA.
+
+### Clase 8 · SQL para QA
+- **Tarea pedida:** investigar bugs con SQL en la base de práctica y entregar el informe corto de un bug + un defecto en Qase con la evidencia SQL.
+- **Lo que entregué:**
+  - `clase-08-sql/README.md` (informe: bug de MODA15, stock −3, extra CYBER20)
+  - `consultas.sql`, `resultados.md`, `correr_consultas.py`, `minimoda.sql` (igual al del kit)
+  - `defecto-qase.md` (texto listo para Qase)
+- **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/clase-08-sql
+- **Estado:** 🔴 Incompleto. Falta cargar el defecto en Qase (Defects › Create new defect).
+
+### Clase 9 · Reporte de métricas de QA
+- **Tarea pedida:** preguntas de negocio, 4 KPI de la corrida del checkout y un informe en Data Studio; en `reportes-qa/` van obligatorios el vínculo de lector y `mi-reporte.pdf`.
+- **Lo que entregué:**
+  - `reportes-qa/README.md` (tabla de KPI y conclusión: no está listo para el go)
+  - `preguntas-negocio.md`, `calcular_kpis.py`, `kpi-calculados.csv`, CSV del kit
+- **Enlace de entrega:** https://github.com/Kenyi001/minimoda-test/tree/main/reportes-qa
+- **Estado:** 🔴 Incompleto. Falta: crear el informe en Data Studio, pegar el vínculo de lector (hoy dice `VINCULO_DE_LECTOR`), subir `mi-reporte.pdf` y validar los números con un compañero.
+
 ---
 
 ## Clase 1 · Casos del registro con IA
